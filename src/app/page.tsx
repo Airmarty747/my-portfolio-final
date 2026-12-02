@@ -67,7 +67,7 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">Patent</th>
-                  <td>US 12,551,774 (product designed)</td>
+                  <td>US 12,551,774, covering the product I designed</td>
                 </tr>
                 <tr>
                   <th scope="row">Published</th>
