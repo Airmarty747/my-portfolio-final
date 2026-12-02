@@ -26,10 +26,10 @@ export default function ImageCarousel({ images, altTitle, code, size = 'card' }:
 
   return (
     <>
-      <figure className="border border-ink bg-bg">
+      <figure className="border border-ink bg-white">
         <div className={`relative ${size === 'large' ? 'h-72 md:h-[26rem]' : 'h-64 md:h-80'}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={current.src} alt={`${altTitle}: ${current.caption}`} className="w-full h-full object-contain p-4 pt-10 mix-blend-multiply" />
+          <img src={current.src} alt={`${altTitle}: ${current.caption}`} className="w-full h-full object-contain p-4 pt-10" />
           <span className="meta absolute top-3 left-3 text-label">
             Fig. {index + 1}
             {count > 1 ? ` / ${count}` : ''}
@@ -63,7 +63,7 @@ export default function ImageCarousel({ images, altTitle, code, size = 'card' }:
             </div>
           )}
         </div>
-        <figcaption className="border-t border-ink px-3 py-2 text-[13px] text-muted">{current.caption}</figcaption>
+        <figcaption className="border-t border-ink bg-bg px-3 py-2 text-[13px] text-muted">{current.caption}</figcaption>
       </figure>
       {zoomOpen && (
         <ZoomView
@@ -170,13 +170,13 @@ function ZoomView({
             </button>
           </div>
         </div>
-        <div className="flex-1 min-h-0 overflow-auto bg-bg [background-image:linear-gradient(#e4e2da_1px,transparent_1px),linear-gradient(90deg,#e4e2da_1px,transparent_1px)] [background-size:12px_12px]">
+        <div className="flex-1 min-h-0 overflow-auto bg-white [background-image:linear-gradient(#e4e2da_1px,transparent_1px),linear-gradient(90deg,#e4e2da_1px,transparent_1px)] [background-size:12px_12px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={current.src}
             alt={`${altTitle}: ${current.caption}`}
             style={{ width: `${ZOOMS[zoom] * 100}%`, maxWidth: 'none' }}
-            className="h-auto mx-auto p-4 mix-blend-multiply"
+            className="h-auto mx-auto p-4"
           />
         </div>
         <p className="pt-3 text-[13px] text-[#c9c6bc]">{current.caption}</p>
