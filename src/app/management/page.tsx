@@ -32,9 +32,10 @@ export default function ManagementPage() {
   return (
     <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
       <header className="max-w-2xl">
-        <h1 className="wide text-3xl md:text-5xl font-bold tracking-tight">Programs & delivery</h1>
+        <h1 className="wide text-3xl md:text-5xl font-bold tracking-tight">Programs & process improvement</h1>
         <p className="text-graphite mt-3 text-lg">
-          How I run client work: portfolio governance, scoping, risk and the people who deliver it. Below the case
+          How I run and improve client work: forecasting, standard work, phase gates, scoping and the people who
+          deliver it. Below the case
           studies is an index of {totalProjects} projects I have managed or overseen since 2020.
         </p>
       </header>

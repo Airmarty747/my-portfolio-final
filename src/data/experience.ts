@@ -8,9 +8,10 @@ export const experience: ExperienceEntry[] = [
     start: 'Feb 2026',
     end: 'Present',
     highlights: [
-      'Direct a portfolio of 35+ client projects a year from scoping to formal sign-off',
-      'Lead 17 managers (12 PMs, 5 Senior PMs)',
-      'Client partnerships include NuSkin, Huntsman Cancer Institute, Moxtek and Randon Aviation',
+      'Replaced guess-based schedule and budget estimates with a forecasting model built from a year of project data',
+      'Added standard templates and phase gates across a 35+ project annual portfolio',
+      'Train 17 project managers (12 PMs, 5 Senior PMs) in weekly workshops',
+      'Scope projects with clients including NuSkin, Moxtek, Huntsman Cancer Institute and Randon Aviation',
     ],
   },
   {
@@ -19,19 +20,19 @@ export const experience: ExperienceEntry[] = [
     start: 'Jun 2025',
     end: 'Feb 2026',
     highlights: [
-      'Interim operational co-director during a leadership transition',
-      'Discovery and technical scoping for 30+ client projects',
-      'Built the program’s delivery templates and tracking systems',
+      'Interim co-director during a leadership transition, with no missed project deliveries',
+      'Wrote the program’s SOPs and training manuals, revised each semester from where projects stalled',
+      'Built a Notion database giving leadership one view of 20+ concurrent projects',
     ],
   },
   {
-    role: 'Operations Consultant / Product Intern',
+    role: 'Product Intern',
     organization: 'Clicklease, LLC',
     start: 'Jun 2025',
     end: 'Dec 2025',
     highlights: [
-      'Automated Jira workflows and supported data governance',
-      'Reporting and training resources in Python and Sigma',
+      'Automated Jira workflows; Python and Sigma dashboards replaced manual status reporting',
+      'Drafted a data governance plan using Claude and Snowflake to automate metrics and compliance checks',
     ],
   },
   {
@@ -48,18 +49,20 @@ export const experience: ExperienceEntry[] = [
     end: 'Jun 2023',
     highlights: [
       'Consumer electromechanical product (details under NDA)',
-      'Redesigned CAD assemblies in Fusion 360 for manufacturability',
-      'Cut prototype cost and weight by 20% through design changes and testing',
+      'Cut prototype cost and weight 20% through design changes and iterative testing',
+      'Redesigned Fusion 360 assemblies to be easier and cheaper to manufacture',
+      'Rapid-prototyped fasteners and electronics housings to shorten prototype cycles',
     ],
   },
   {
     role: 'Mechanical Engineer / Project Manager',
     organization: 'Verdikt (startup)',
     start: 'Aug 2020',
-    end: 'Apr 2026',
+    end: 'May 2026',
     highlights: [
-      'Designed the Verdikt Mountain Ski from concept to prototype; product covered by US Patent 12,551,774',
-      'Led two engineering teams using SolidWorks, additive manufacturing and machining',
+      'Took hardware from concept through prototyping, validation testing and manufacturing; product covered by US Patent 12,551,774',
+      'FEA and safety-factor checks against structural and thermal requirements',
+      'Led two engineering teams (2 and 5 engineers), including my senior capstone',
     ],
   },
 ];
@@ -67,12 +70,12 @@ export const experience: ExperienceEntry[] = [
 export const education = {
   degree: 'B.S. Mechanical Engineering',
   school: 'Utah Valley University',
-  detail: 'Honors graduate, magna cum laude. Minor in mathematics. ABET-accredited program. Spring 2026.',
+  detail: 'Honors graduate, magna cum laude. Minor in mathematics. ABET-accredited program. April 2026.',
 };
 
 export const toolkit: { group: string; items: string[] }[] = [
-  { group: 'Engineering', items: ['SolidWorks', 'SOLIDWORKS Simulation', 'Fusion 360', 'ANSYS', 'Additive manufacturing', 'Reliability analysis', 'Materials testing'] },
-  { group: 'Embedded & software', items: ['C++', 'ESP32 / PlatformIO', 'Python', 'Git and GitHub'] },
-  { group: 'Delivery', items: ['Jira', 'RAID logs', 'Agile / Scrum', 'Scope definition', 'Process mapping', 'Technical documentation'] },
-  { group: 'Data', items: ['Sigma', 'Python', 'Power Pivot', 'Excel modeling', 'Reporting automation'] },
+  { group: 'Process improvement', items: ['Process mapping', 'Standard work and SOPs', 'Phase-gate design', 'Training program design', 'RAID logs', 'Agile / Scrum'] },
+  { group: 'Engineering', items: ['SolidWorks', 'Fusion 360', 'FEA (SOLIDWORKS Simulation, ANSYS)', 'Design for manufacturability', 'Additive manufacturing', 'Machining', 'Prototyping and testing', 'Materials testing'] },
+  { group: 'Data and tools', items: ['Excel modeling', 'Python', 'Sigma', 'Snowflake', 'Jira', 'Notion databases'] },
+  { group: 'Embedded', items: ['C++', 'ESP32 / PlatformIO', 'Git and GitHub'] },
 ];

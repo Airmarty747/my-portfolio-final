@@ -6,9 +6,10 @@ export const profile = {
   fullName: 'Nathan (Marty) Martinson',
   shortName: 'N. Martinson',
   headline:
-    'Mechanical engineer and project manager. I take hardware from CAD and analysis to working prototypes, and I run the client programs that deliver it.',
+    'Mechanical engineer who builds and fixes systems: hardware, processes, and the teams that run them.',
   intro:
-    'B.S. in Mechanical Engineering from Utah Valley University (honors, magna cum laude). Five years designing a patented trail ski, published materials research, and a portfolio of 35+ client projects a year as a Project Success Manager.',
+    'B.S. in Mechanical Engineering from Utah Valley University (honors, magna cum laude, 2026). I took hardware from concept through prototyping to manufacturing at two startups, and rebuilt the launch process, standard work and training for a 17-person project management office. I’m looking for a continuous improvement, process or manufacturing engineering role.',
+  seeking: 'Continuous improvement, process & manufacturing engineering',
   location: 'Orem, UT',
   email: 'airmartyengineering@gmail.com' as string | null,
   linkedin: 'https://www.linkedin.com/in/marty-martinson/' as string | null,

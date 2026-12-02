@@ -26,7 +26,7 @@ export default function AboutPage() {
           </p>
           <p>
             Alongside that I joined UVU’s project-based learning program as a project manager in 2024. Today I run its
-            portfolio of 35+ client projects a year and lead the 17 project managers who deliver them, for clients
+            portfolio of 35+ client projects a year and train the 17 project managers who deliver them, for clients
             ranging from Moxtek and NuSkin to local startups.
           </p>
           <p>
@@ -35,8 +35,14 @@ export default function AboutPage() {
             chord synthesizer on an ESP32-S3.
           </p>
           <p>
-            I’m looking for roles where both halves count: mechanical or product engineering with real ownership of
-            delivery, or technical program and project management close to the hardware.
+            What ties it together is fixing how work gets done. At e2i I replaced guess-based schedule and budget
+            estimates with a forecasting model built from a year of project data, and added standard templates and
+            phase gates so projects launch faster and more predictably. At Verdikt and Hansen Innovations I redesigned
+            parts to be cheaper and easier to manufacture.
+          </p>
+          <p>
+            I’m looking for a <strong>continuous improvement, process or manufacturing engineering</strong> role,
+            where the hardware and the process behind it both matter.
           </p>
         </div>
 

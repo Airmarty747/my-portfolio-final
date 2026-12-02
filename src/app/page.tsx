@@ -58,8 +58,12 @@ export default function HomePage() {
               <caption className="sr-only">Summary</caption>
               <tbody className="[&_th]:font-normal [&_th]:text-graphite [&_th]:text-left [&_th]:align-top [&_th]:px-3 [&_th]:py-2 [&_td]:px-3 [&_td]:py-2 [&_td]:font-mono [&_td]:text-[0.8rem] [&_tr]:border-t [&_tr]:border-ink [&_tr:first-child]:border-t-0">
                 <tr>
+                  <th scope="row">Seeking</th>
+                  <td>{profile.seeking}</td>
+                </tr>
+                <tr>
                   <th scope="row">Discipline</th>
-                  <td>Mechanical engineering, program management</td>
+                  <td>Mechanical engineering, process improvement</td>
                 </tr>
                 <tr>
                   <th scope="row">Degree</th>

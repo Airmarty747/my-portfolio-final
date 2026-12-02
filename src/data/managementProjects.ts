@@ -9,22 +9,23 @@ export const managementProjects: ManagementProject[] = [
       'I run a portfolio of 35+ client projects a year and lead 17 project managers, pairing student teams with clients such as NuSkin, Huntsman Cancer Institute, Moxtek and Randon Aviation.',
     fullDescription:
       'Utah Valley University’s Education-2-Impact (e2i) project-based learning program staffs real client projects with student teams. I joined as a Project Manager in February 2024, became a Senior Project Manager in June 2025 and have been the Project Success Manager since February 2026.',
-    tags: ['Portfolio governance', 'Client discovery', 'Risk escalation', 'SOPs', 'Mentoring', 'Agile'],
+    tags: ['Process improvement', 'Forecasting', 'Phase gates', 'Standard work & SOPs', 'Training design', 'Notion'],
     challenge:
       'Every semester brings dozens of new projects with real sponsors expecting real deliverables, staffed by student teams and led by project managers who are still learning the job themselves. Scope, schedule and quality have to hold up across very different kinds of work, from hardware and software to marketing and events.',
     methodology:
-      'I guide each project through scoping, chartering, planning, delivery and formal client sign-off. As a Senior PM I led discovery and technical scoping for 30+ projects to set scope, schedule, budget and staffing, and built the delivery templates and tracking systems the program runs on. Now I set the standard procedures for stakeholder alignment, platform adoption and risk escalation, and I added case-study analysis and peer evaluation to PM training.',
+      'Schedules and budgets were estimated by guesswork, so I built a forecasting formula from a year of the program’s project data and paired it with standard templates and phase gates from scoping through launch. I wrote the program’s SOPs and training manuals and revise them every semester based on where projects stalled the term before. I built a Notion database linking clients, staffing, status and cost, so leadership sees 20+ concurrent projects in one view. I train the 17 project managers in weekly workshops, with case-study analysis and peer evaluation added to the curriculum, and I scope projects directly with clients to set scope, schedule and budget.',
     results:
-      'During a leadership transition I stepped in as interim operational co-director, kept sponsors on board and kept the portfolio delivering without interruption. The program now runs a 17-person delivery team (12 Project Managers and 5 Senior Project Managers) on shared frameworks instead of one-off processes.',
+      'Projects across a 35+ project annual portfolio now reach launch faster and more predictably, on shared standard work instead of one-off processes. During a leadership transition I served as interim co-director with no missed project deliveries.',
     metrics: [
       { label: 'Client projects per year', value: '35+' },
       { label: 'Project managers led', value: '17' },
-      { label: 'Projects scoped as Senior PM', value: '30+' },
+      { label: 'Missed deliveries as interim co-director', value: '0' },
     ],
     deliverables: [
-      'Delivery templates and project tracking system',
-      'SOPs for stakeholder alignment and risk escalation',
-      'PM training with case studies and peer evaluation',
+      'Schedule and budget forecasting model from a year of project data',
+      'Standard templates and phase gates from scoping to launch',
+      'SOPs and training manuals, revised each semester',
+      'Notion portfolio database for clients, staffing, status and cost',
     ],
   },
   {
@@ -67,23 +68,23 @@ export const managementProjects: ManagementProject[] = [
   },
   {
     id: 'clicklease-operations',
-    title: 'Operations and product work at Clicklease',
+    title: 'Reporting automation at Clicklease',
     category: 'Fintech operations',
     shortDescription:
-      'Operations consultant and product intern at an equipment-leasing fintech: automated Jira workflows, supported data governance, and built reporting and training resources in Python and Sigma.',
+      'Product intern at an equipment-leasing fintech: automated Jira workflows, replaced manual status reporting with Python and Sigma dashboards, and drafted a plan to automate metric collection and compliance checks.',
     fullDescription:
       'June to December 2025, working across operations, finance, risk and engineering at Clicklease, LLC.',
-    tags: ['Jira automation', 'Python', 'Sigma', 'Data governance', 'Executive reporting'],
+    tags: ['Jira automation', 'Python', 'Sigma', 'Snowflake', 'Data governance', 'Executive reporting'],
     challenge:
       'Work spanning operations, finance, risk and engineering needed consistent tracking, clear ownership and reporting that leadership could act on.',
     methodology:
-      'I automated Jira workflows, supported data-governance efforts, and organized reporting and governance resources for stakeholder review. I tracked actions, dependencies and emerging risks across teams and built reporting and training material in Python and Sigma.',
+      'I automated Jira workflows and built Python and Sigma dashboards for the operations, finance and risk teams. I drafted a data governance plan that used Claude and Snowflake to automate metric collection and compliance checks, and tracked actions, dependencies and emerging risks across teams.',
     results:
-      'I presented progress and data-driven recommendations to executive leadership and took part in the recurring cross-functional alignment meetings, with clearer visibility and follow-through on shared work.',
+      'The dashboards replaced manual status reporting for operations, finance and risk. I presented progress and recommendations to executive leadership in weekly cross-functional meetings.',
     deliverables: [
       'Automated Jira workflows',
-      'Reporting and training resources in Python and Sigma',
-      'Governance and stakeholder review resources',
+      'Python and Sigma dashboards replacing manual status reports',
+      'Data governance plan for automated metrics and compliance checks',
     ],
   },
 ];
