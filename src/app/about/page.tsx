@@ -37,8 +37,8 @@ export default function AboutPage() {
           <p>
             What ties it together is fixing how work gets done. At e2i I replaced guess-based schedule and budget
             estimates with a forecasting model built from a year of project data, and added standard templates and
-            phase gates so projects launch faster and more predictably. At Verdikt and Hansen Innovations I redesigned
-            parts to be cheaper and easier to manufacture.
+            phase gates so projects launch faster and more predictably. At Hansen Innovations I cut prototype cost and weight 20% and redesigned
+            assemblies to be cheaper and easier to manufacture.
           </p>
           <p>
             I’m looking for a <strong>continuous improvement, process or manufacturing engineering</strong> role,

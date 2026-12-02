@@ -20,12 +20,12 @@ const b612Mono = B612_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: {
-    default: `${profile.name} | Engineering & Program Management`,
+    default: `${profile.name} | Mechanical & Process Engineering`,
     template: `%s | ${profile.name}`,
   },
   description: profile.headline,
   openGraph: {
-    title: `${profile.name} | Engineering & Program Management`,
+    title: `${profile.name} | Mechanical & Process Engineering`,
     description: profile.headline,
     url: profile.siteUrl,
     images: [profile.photo],
