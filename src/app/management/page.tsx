@@ -3,9 +3,27 @@
 import { useState } from 'react';
 import { managementProjects } from '@/data/managementProjects';
 import { clientWork, clientWorkGroups, oversight } from '@/data/clientWork';
-import { ManagementProject } from '@/types';
+import { ManagementProject, ProjectVideo } from '@/types';
 import SideDrawer from '@/components/ui/SideDrawer';
 import SpecTable from '@/components/ui/SpecTable';
+import ImageCarousel from '@/components/ui/ImageCarousel';
+
+function ProjectVideoPlayer({ video }: { video: ProjectVideo }) {
+  return (
+    <figure className="border border-ink bg-sheet">
+      <video
+        controls
+        preload="none"
+        poster={video.poster}
+        className="w-full aspect-video bg-black"
+        aria-label={video.caption}
+      >
+        <source src={video.src} type="video/mp4" />
+      </video>
+      <figcaption className="border-t border-ink px-3 py-2 text-xs text-graphite">{video.caption}</figcaption>
+    </figure>
+  );
+}
 
 export default function ManagementPage() {
   const [selected, setSelected] = useState<ManagementProject | null>(null);
@@ -53,7 +71,8 @@ export default function ManagementPage() {
                 </button>
               </div>
             </div>
-            <div className="md:col-span-5">
+            <div className="md:col-span-5 space-y-4">
+              {project.video && <ProjectVideoPlayer video={project.video} />}
               {project.metrics ? (
                 <dl className="grid grid-cols-3 border border-ink bg-sheet">
                   {project.metrics.map((m) => (
@@ -132,6 +151,9 @@ export default function ManagementPage() {
       >
         {selected && (
           <div className="space-y-8 max-w-prose">
+            {selected.images && (
+              <ImageCarousel key={selected.id} images={selected.images} altTitle={selected.title} size="large" />
+            )}
             <p className="leading-relaxed">{selected.fullDescription}</p>
             {selected.metrics && <SpecTable rows={selected.metrics} caption="At a glance" />}
             <section>

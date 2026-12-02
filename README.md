@@ -1,11 +1,11 @@
 # Marty Martinson: engineering & program portfolio
 
-Source for my portfolio site, live at **https://my-portfolio-final-swart.vercel.app**.
+Source for my portfolio site, live at **https://martymartinson.com**.
 
 I'm a mechanical engineer (B.S.M.E., Utah Valley University, magna cum laude) and project manager. The site covers:
 
-- **Engineering:** the Verdikt Mountain Ski (US Patent 12,551,774), its brake system capstone, carbon-fiber polymer research presented at SPE ANTEC 2025, and [PocketChord](https://github.com/Airmarty747/modular-synth-ui), an ESP32-S3 chord synthesizer.
-- **Programs:** running a 35+ project-a-year portfolio at UVU e2i, operations work at Clicklease, and an index of client projects since 2020.
+- **Engineering:** the Verdikt Mountain Ski (US Patent 12,551,774), its brake system capstone, a NICU speaker housing, carbon-fiber polymer research presented at SPE ANTEC 2025, and [PocketChord](https://github.com/Airmarty747/modular-synth-ui), an ESP32-S3 chord synthesizer.
+- **Programs:** running a 35+ project-a-year portfolio at UVU e2i, the Tech Boxes mechatronics kits, operations work at Clicklease, and an index of client projects since 2020.
 - **About:** background, education, toolkit and contact.
 
 ## Stack

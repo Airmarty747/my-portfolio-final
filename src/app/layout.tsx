@@ -18,11 +18,18 @@ const b612Mono = B612_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
   title: {
     default: `${profile.name} | Engineering & Program Management`,
     template: `%s | ${profile.name}`,
   },
   description: profile.headline,
+  openGraph: {
+    title: `${profile.name} | Engineering & Program Management`,
+    description: profile.headline,
+    url: profile.siteUrl,
+    images: [profile.photo],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

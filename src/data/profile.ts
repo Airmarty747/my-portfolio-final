@@ -10,8 +10,10 @@ export const profile = {
   intro:
     'B.S. in Mechanical Engineering from Utah Valley University (honors, magna cum laude). Five years designing a patented trail ski, published materials research, and a portfolio of 35+ client projects a year as a Project Success Manager.',
   location: 'Orem, UT',
-  email: 'Marty.Martinson@uvu.edu' as string | null,
-  linkedin: null as string | null,
+  email: 'airmartyengineering@gmail.com' as string | null,
+  linkedin: 'https://www.linkedin.com/in/marty-martinson/' as string | null,
+  photo: '/images/marty-martinson.jpg',
+  siteUrl: 'https://martymartinson.com',
   github: 'https://github.com/Airmarty747',
   resume: null as string | null,
   siteSource: 'https://github.com/Airmarty747/my-portfolio-final',

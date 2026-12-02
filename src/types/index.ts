@@ -24,8 +24,15 @@ export interface EngineeringProject extends BaseProject {
   timeline?: { date?: string; stage: string; detail: string }[];
 }
 
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  caption: string;
+}
+
 export interface ManagementProject extends BaseProject {
-  coverImage?: string;
+  images?: ProjectImage[];
+  video?: ProjectVideo;
   challenge: string;
   methodology: string;
   results: string;

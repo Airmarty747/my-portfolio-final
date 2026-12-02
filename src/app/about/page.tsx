@@ -50,6 +50,11 @@ export default function AboutPage() {
       </div>
 
       <aside className="md:col-span-5 space-y-8">
+        <figure className="border-2 border-ink bg-sheet p-2 max-w-xs">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={profile.photo} alt={`Portrait of ${profile.name}`} className="w-full aspect-square object-cover" />
+        </figure>
+
         <section className="border-2 border-ink bg-sheet">
           <h2 className="px-4 py-2 border-b border-ink font-semibold">Contact</h2>
           <dl className="text-sm">

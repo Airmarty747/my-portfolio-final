@@ -11,8 +11,8 @@ export const clientWorkGroups: { id: ClientWorkGroup; label: string }[] = [
 
 export const clientWork: ClientWorkItem[] = [
   // Hardware & engineering
-  { group: 'engineering', name: 'TechBoxes', term: 'Spring 2025', role: 'SPM / PM', summary: 'Interactive mechanical components for hands-on mechatronics classes, in partnership with Texas Instruments.' },
-  { group: 'engineering', name: 'NICU Speaker', term: 'Spring 2024', role: 'Engineer', summary: 'Housing prototype for a NICU speaker that plays a mother’s heartbeat, live or recorded, from her smartwatch.' },
+  { group: 'engineering', name: 'TechBoxes', term: 'Spring 2025', role: 'SPM / PM', summary: '30 mechatronics trainer kits for UVU courses and high-school checkout, with guidance from Texas Instruments (see case study).' },
+  { group: 'engineering', name: 'NICU Speaker', term: 'Spring 2024', role: 'Engineer', summary: 'Housing for a NICU speaker that plays a parent’s heartbeat and voice to their baby (see engineering write-up).' },
   { group: 'engineering', name: 'EZ Turn Sprinkler', term: 'Spring 2024', role: 'Engineer', summary: 'Prototype sprinkler head that is easier to adjust.' },
   { group: 'engineering', name: 'Knights & Necromancers', term: 'Fall 2024', role: 'SPM', summary: '3D modeling of 150 miniatures for resin printing.' },
   { group: 'engineering', name: 'AI Paint', term: 'Fall 2024', role: 'SPM', summary: 'E-ink display that cycles through AI-generated images over the day; team built the code base and API calls.' },
@@ -20,7 +20,7 @@ export const clientWork: ClientWorkItem[] = [
   { group: 'engineering', name: 'Mortis Academia', term: 'Spring 2025', role: 'Client / SPM', summary: 'Physical and digital assets for a board game.' },
 
   // Software, data & apps
-  { group: 'software', name: 'Moxtek', term: 'Fall 2025', role: 'SPM', summary: 'Database and UI for lifecycle testing of X-ray tubes.' },
+  { group: 'software', name: 'Moxtek', term: 'Fall 2025', role: 'SPM', summary: 'Consulted with Moxtek and finalized the scope for a database and UI for X-ray tube lifecycle testing, then supervised the project manager through delivery.' },
   { group: 'software', name: 'DrawFi', term: 'Fall 2025', role: 'SPM', summary: 'Front-end improvements, user management and database work for a construction-finance startup.' },
   { group: 'software', name: 'FormTrack', term: 'Spring 2025', role: 'SPM', summary: 'Construction app for monitoring employees and form submissions.' },
   { group: 'software', name: 'Randon Aviation', term: 'Spring 2026', role: 'SPM', summary: 'Analysis of an existing app ahead of iOS and Android updates.' },

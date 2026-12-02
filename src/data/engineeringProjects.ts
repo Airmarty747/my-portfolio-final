@@ -116,6 +116,39 @@ export const engineeringProjects: EngineeringProject[] = [
     ],
   },
   {
+    id: 'nicu-speaker-housing',
+    title: 'NICU heartbeat speaker housing',
+    category: 'Product enclosure design',
+    shortDescription:
+      'Enclosure for Life-Line’s bedside speaker, which plays a parent’s heartbeat and voice to a baby in neonatal intensive care. I designed the housing through to a fourth version in SolidWorks and chose the audio components it had to hold.',
+    fullDescription: [
+      'Life-Line Products is a startup that connects NICU parents with their babies: a parent’s heartbeat, read from their smartwatch, and their voice are played on a small speaker at the bedside, live or recorded, while nurses set the maximum volume from a web portal. I was the engineer on the speaker housing in Spring 2024, through UVU e2i.',
+      'The enclosure had to hold a speaker driver, a 40 W digital amplifier board, a 500 Hz low-pass filter for the heartbeat’s low-frequency sound, a SparkFun RedBoard controller and a battery, while staying compact, quiet-looking and easy to wipe down in a hospital room. I sourced the amplifier and filter and shortlisted drivers to fit.',
+      'Early concepts explored a rounded housing with a radial grille and a squarer body with a slotted grille. Later versions split the design into a housing, a perforated grille lid, a mounting ring and a battery bracket, each exported for 3D printing so fit could be checked on the bench. Version 4 is a 114 mm round housing, 69 mm deep.',
+    ].join('\n\n'),
+    images: [
+      { src: '/projects/nicu-speaker/v4-parts.jpg', caption: 'Version 4 parts, rendered from the print files' },
+      { src: '/projects/nicu-speaker/section.jpg', caption: 'Section view: driver seated in the housing' },
+      { src: '/projects/nicu-speaker/exploded.jpg', caption: 'Exploded view of the driver and housing' },
+      { src: '/projects/nicu-speaker/housing-concept.jpg', caption: 'Early concept: rounded housing with a radial grille' },
+      { src: '/projects/nicu-speaker/housing-grille.jpg', caption: 'Early concept: square body with a slotted grille' },
+    ],
+    tags: ['SolidWorks', 'Fusion 360', 'Enclosure design', 'Audio electronics', '3D printing', 'Medical device'],
+    technicalSpecs: [
+      { label: 'V4 housing', value: 'Ø114 × 69 mm' },
+      { label: 'Parts', value: 'Housing, grille lid, mounting ring, battery bracket' },
+      { label: 'Electronics', value: 'Driver, 40 W digital amp, 500 Hz low-pass, SparkFun RedBoard, battery' },
+      { label: 'Fabrication', value: 'FDM-printed prototypes for fit checks' },
+      { label: 'Client', value: 'Life-Line Products (via UVU e2i), Spring 2024' },
+    ],
+    deliverables: [
+      'SolidWorks parts and assemblies for versions 2 to 4',
+      'Print-ready STL files for each part',
+      'Component selection for amplifier, filter and driver',
+    ],
+    links: [{ label: 'Life-Line', url: 'https://niculife-line.com/' }],
+  },
+  {
     id: 'pocketchord-synth',
     title: 'PocketChord handheld chord synthesizer',
     category: 'Embedded systems & audio firmware',

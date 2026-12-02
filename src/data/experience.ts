@@ -47,6 +47,7 @@ export const experience: ExperienceEntry[] = [
     start: 'Dec 2022',
     end: 'Jun 2023',
     highlights: [
+      'Consumer electromechanical product (details under NDA)',
       'Redesigned CAD assemblies in Fusion 360 for manufacturability',
       'Cut prototype cost and weight by 20% through design changes and testing',
     ],
