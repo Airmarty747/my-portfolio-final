@@ -54,7 +54,7 @@ export default function HomePage() {
         <section aria-labelledby="hero-title" className="mt-8 border border-ink drafting-grid grid lg:grid-cols-12">
           <div className="lg:col-span-8 px-5 sm:px-10 pt-10 pb-10 sm:pt-14 flex flex-col gap-7">
             <p className="meta text-label">00 // Portfolio</p>
-            <h1 id="hero-title" className="display text-[64px] sm:text-[110px] lg:text-[140px] leading-[0.86]">
+            <h1 id="hero-title" className="display text-[clamp(56px,9vw,140px)] leading-[0.86]">
               Marty
               <br />
               Martinson

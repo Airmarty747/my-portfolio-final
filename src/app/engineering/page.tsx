@@ -58,7 +58,7 @@ export default function EngineeringPage() {
           <div className="grid lg:grid-cols-12 border-b border-ink">
             <div className="lg:col-span-8 px-5 sm:px-8 pt-12 pb-10 lg:border-r border-ink">
               <p className="meta text-label mb-5">00 // Engineering</p>
-              <h1 className="display text-5xl sm:text-7xl lg:text-[104px] leading-[0.92]">
+              <h1 className="display text-[clamp(48px,7.5vw,104px)] leading-[0.92]">
                 Engineering
                 <br />
                 work

@@ -59,7 +59,7 @@ export default function AboutPage() {
           <div className="md:col-span-8 lg:col-span-9 flex flex-col gap-12">
             <div>
               <p className="meta text-label">00 // About</p>
-              <h1 className="display text-6xl sm:text-8xl lg:text-[120px] leading-[0.86] mt-4">
+              <h1 className="display text-[clamp(48px,7vw,120px)] leading-[0.86] mt-4">
                 Builds and
                 <br />
                 fixes systems.

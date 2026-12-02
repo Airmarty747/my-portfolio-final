@@ -137,7 +137,7 @@ export default function ManagementPage() {
 
         {/* Title */}
         <div className={`${grid} pt-14 pb-16 border-b border-ink gap-y-8`}>
-          <h1 className="md:col-span-8 display text-6xl sm:text-8xl lg:text-[150px] leading-[0.86]">
+          <h1 className="md:col-span-8 display text-[clamp(52px,9.5vw,150px)] leading-[0.86]">
             Programs
             <br />& process
           </h1>
