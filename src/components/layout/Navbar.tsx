@@ -15,7 +15,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="theme-blend sticky top-0 z-40 w-full bg-chrome text-white">
+    <header className="theme-blend relative sm:sticky top-0 z-40 w-full bg-chrome text-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-10 py-2 sm:py-0 sm:h-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         <Link href="/" className="font-display text-lg font-bold tracking-tight whitespace-nowrap hover:text-interact">
           {profile.name}

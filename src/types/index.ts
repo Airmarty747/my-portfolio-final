@@ -36,6 +36,8 @@ export interface ProjectVideo {
 }
 
 export interface ManagementProject extends BaseProject {
+  /** Short name for the in-page contents bar. */
+  navLabel?: string;
   role: string;
   scope: string;
   period: string;

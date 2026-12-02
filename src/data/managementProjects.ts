@@ -3,6 +3,7 @@ import { ManagementProject } from '@/types';
 export const managementProjects: ManagementProject[] = [
   {
     id: 'e2i-pbl-portfolio',
+    navLabel: 'e2i portfolio',
     role: 'Project Success Manager (previously PM, then Senior PM)',
     scope: '35+ client projects a year, 17 project managers',
     period: 'Feb 2024 – present',
@@ -33,6 +34,7 @@ export const managementProjects: ManagementProject[] = [
   },
   {
     id: 'techboxes',
+    navLabel: 'Tech Boxes',
     role: 'Project manager',
     scope: '4 students, 7 weeks, $5,300 budget',
     period: 'Spring 2025',
@@ -74,6 +76,7 @@ export const managementProjects: ManagementProject[] = [
   },
   {
     id: 'clicklease-operations',
+    navLabel: 'Clicklease',
     role: 'Product intern',
     scope: 'Operations, finance and risk teams',
     period: 'Jun – Dec 2025',

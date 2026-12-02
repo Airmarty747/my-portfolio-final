@@ -3,6 +3,7 @@ import { managementProjects } from '@/data/managementProjects';
 import { clientWork, clientWorkGroups, oversight } from '@/data/clientWork';
 import { profile } from '@/data/profile';
 import { ManagementProject } from '@/types';
+import SectionNav from '@/components/ui/SectionNav';
 
 export const metadata: Metadata = {
   title: 'Programs & process improvement',
@@ -15,7 +16,7 @@ const grid = 'grid grid-cols-1 md:grid-cols-12 md:gap-x-6';
 function CaseStudy({ project, n }: { project: ManagementProject; n: number }) {
   const figOffset = project.video ? 1 : 0;
   return (
-    <article id={project.id} aria-labelledby={`${project.id}-title`} className="pt-14 scroll-mt-20">
+    <article id={project.id} aria-labelledby={`${project.id}-title`} className="pt-14 scroll-mt-20 sm:scroll-mt-32">
       <div className={`${grid} mb-8`}>
         <div className="md:col-span-3">
           <div className="text-[13px] font-semibold text-accent">{pad(n)}</div>
@@ -27,7 +28,7 @@ function CaseStudy({ project, n }: { project: ManagementProject; n: number }) {
       </div>
 
       <div className={`${grid} border-t-2 border-ink`}>
-        <aside className="md:col-span-3 md:self-start md:sticky md:top-20 bg-surface px-6 py-7 flex flex-col gap-5">
+        <aside className="md:col-span-3 md:self-start md:sticky md:top-32 bg-surface px-6 py-7 flex flex-col gap-5">
           <div>
             <div className="meta">Role</div>
             <div className="text-[16px] font-semibold mt-1">{project.role}</div>
@@ -123,9 +124,13 @@ export default function ManagementPage() {
   const overseenCount = oversight.reduce((n, t) => n + t.projects.length, 0);
   const totalProjects = clientWork.length + overseenCount;
   const firstIndexSection = managementProjects.length + 1;
+  const navItems = [
+    ...managementProjects.map((p) => ({ id: p.id, label: p.navLabel ?? p.title })),
+    { id: 'client-index', label: 'Client project index' },
+  ];
 
   return (
-    <div className="theme-swiss bg-bg flex-1">
+    <div id="top" className="theme-swiss bg-bg flex-1">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-16 pb-20">
         {/* Masthead */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-1 py-6 border-b-2 border-ink text-[13px] font-medium">
@@ -137,9 +142,9 @@ export default function ManagementPage() {
 
         {/* Title */}
         <div className={`${grid} pt-14 pb-16 border-b border-ink gap-y-8`}>
-          <h1 className="md:col-span-8 display text-[clamp(52px,9.5vw,150px)] leading-[0.86]">
+          <h1 className="md:col-span-8 display text-[clamp(52px,8vw,124px)] leading-[0.88]">
             Programs
-            <br />& process
+            <br />& Process
           </h1>
           <div className="md:col-span-4 flex flex-col justify-end gap-6">
             <p className="font-serif italic text-2xl leading-snug">
@@ -164,12 +169,14 @@ export default function ManagementPage() {
           </div>
         </div>
 
+        <SectionNav items={navItems} />
+
         {managementProjects.map((p, i) => (
           <CaseStudy key={p.id} project={p} n={i + 1} />
         ))}
 
         {/* Client index */}
-        <section id="client-index" aria-labelledby="index-title" className="mt-20 pt-14 border-t-2 border-ink scroll-mt-20">
+        <section id="client-index" aria-labelledby="index-title" className="mt-20 pt-14 border-t-2 border-ink scroll-mt-20 sm:scroll-mt-32">
           <div className={`${grid} mb-10`}>
             <div className="md:col-span-3">
               <div className="text-[13px] font-semibold text-accent">{pad(firstIndexSection)}</div>

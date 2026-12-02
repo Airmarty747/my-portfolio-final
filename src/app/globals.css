@@ -48,12 +48,12 @@
 }
 
 .theme-swiss {
-  --bg: #ffffff;
-  --surface: #f7f8fa;
-  --ink: #111111;
-  --muted: #5b5f66;
-  --rule-soft: #e3e5e9;
-  --label: #5b5f66;
+  --bg: #f4f2ec;
+  --surface: #eae7df;
+  --ink: #1d1d1b;
+  --muted: #55595f;
+  --rule-soft: #d9d5cb;
+  --label: #55595f;
   --accent: #1e3a8a;
   --interact: #1e3a8a;
   --ff-mono: var(--nf-dm), system-ui, sans-serif;
