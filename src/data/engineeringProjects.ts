@@ -3,6 +3,9 @@ import { EngineeringProject } from '@/types';
 export const engineeringProjects: EngineeringProject[] = [
   {
     id: 'verdikt-mountain-ski',
+    code: 'ENG-01',
+    status: 'Patented',
+    period: '2020–2026',
     title: 'Verdikt Mountain Ski',
     category: 'Product design & structural analysis',
     shortDescription:
@@ -48,6 +51,9 @@ export const engineeringProjects: EngineeringProject[] = [
   },
   {
     id: 'cf-polymer-research',
+    code: 'ENG-02',
+    status: 'Published',
+    period: '2025',
     title: 'Carbon-fiber reinforcement in 3D-printed polymers',
     category: 'Materials research, SPE ANTEC 2025',
     shortDescription:
@@ -82,6 +88,9 @@ export const engineeringProjects: EngineeringProject[] = [
   },
   {
     id: 'verdikt-ski-brake',
+    code: 'ENG-03',
+    status: 'Prototype',
+    period: 'Spring 2026',
     title: 'Verdikt Ski Brake',
     category: 'Senior capstone: mechanical & thermal design',
     shortDescription:
@@ -117,6 +126,9 @@ export const engineeringProjects: EngineeringProject[] = [
   },
   {
     id: 'nicu-speaker-housing',
+    code: 'ENG-04',
+    status: 'Prototype V4',
+    period: 'Spring 2024',
     title: 'NICU heartbeat speaker housing',
     category: 'Product enclosure design',
     shortDescription:
@@ -150,6 +162,9 @@ export const engineeringProjects: EngineeringProject[] = [
   },
   {
     id: 'pocketchord-synth',
+    code: 'ENG-05',
+    status: 'On hardware',
+    period: '2025–2026',
     title: 'PocketChord handheld chord synthesizer',
     category: 'Embedded systems & audio firmware',
     shortDescription:

@@ -1,85 +1,135 @@
 @import "tailwindcss";
 
 /*
- * Drafting palette.
- * Light: drafting vellum with graphite ink.
- * Dark: blueprint (navy sheet, pale linework).
- * "eng" is the drawing-ink blue used for engineering work; "redline" is the
- * change-markup red used for program and process work.
+ * Three styles share one set of tokens. Each page wrapper picks one:
+ *   .theme-blueprint  Engineering. Technical Blueprint guide: drafting paper,
+ *                     charcoal ink, slate metadata, safety orange for interaction only,
+ *                     Space Grotesk / Inter / JetBrains Mono, hairlines, 0 radius.
+ *   .theme-swiss      Programs. Swiss Editorial guide: white, deep black, one navy
+ *                     accent, DM Sans tracked tight, Newsreader for summaries.
+ *   .theme-blend      Home and About. Swiss type and grid on drafting paper, with
+ *                     blueprint title blocks, mono metadata and orange interaction.
  */
-:root {
-  --paper: #eef2f1;
-  --sheet: #f8faf9;
-  --ink: #18222d;
-  --graphite: #56636e;
-  --grid: #c9d3d6;
-  --grid-fine: #dde4e6;
-  --eng: #1f5fae;
-  --redline: #b23a2e;
-  --hero: #f8faf9;
-  --chrome: #eef2f1;
+:root,
+.theme-blend {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #4a4f57;
+  --rule-soft: #d8dbe0;
+  --label: #3a506b;
+  --accent: #1e3a8a;
+  --interact: #e85d04;
+  --grid-line: #e4e2da;
+  --ff-display: var(--nf-dm), system-ui, sans-serif;
+  --ff-body: var(--nf-dm), system-ui, sans-serif;
+  --ff-mono: var(--nf-jet), ui-monospace, monospace;
+  --ff-serif: var(--nf-news), Georgia, serif;
+  --display-weight: 700;
+  --display-track: -0.05em;
+  --meta-size: 11px;
+  --meta-track: 0.08em;
+  --meta-case: uppercase;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0f2742;
-    --sheet: #07090c;
-    --ink: #e6eef6;
-    --graphite: #9db2c8;
-    --grid: #2c4a6e;
-    --grid-fine: #1d3a5e;
-    --eng: #8cc4ff;
-    --redline: #ff9a85;
-    --hero: #133054;
-    --chrome: #030405;
-  }
+.theme-blueprint {
+  --bg: #f5f4f0;
+  --surface: #f5f4f0;
+  --ink: #1c1e21;
+  --muted: #3a506b;
+  --rule-soft: #c9c6bc;
+  --label: #3a506b;
+  --accent: #3a506b;
+  --interact: #e85d04;
+  --ff-display: var(--nf-space), system-ui, sans-serif;
+  --ff-body: var(--nf-inter), system-ui, sans-serif;
+  --display-weight: 600;
+  --display-track: -0.035em;
+}
+
+.theme-swiss {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --ink: #111111;
+  --muted: #5b5f66;
+  --rule-soft: #e3e5e9;
+  --label: #5b5f66;
+  --accent: #1e3a8a;
+  --interact: #1e3a8a;
+  --ff-mono: var(--nf-dm), system-ui, sans-serif;
+  --display-track: -0.055em;
+  --meta-size: 12px;
+  --meta-track: 0.02em;
+  --meta-case: none;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-sheet: var(--sheet);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
-  --color-graphite: var(--graphite);
-  --color-grid: var(--grid);
-  --color-grid-fine: var(--grid-fine);
-  --color-eng: var(--eng);
-  --color-redline: var(--redline);
-  --color-hero: var(--hero);
-  --color-chrome: var(--chrome);
-  --font-sans: var(--font-archivo);
-  --font-mono: var(--font-b612-mono);
+  --color-muted: var(--muted);
+  --color-rule-soft: var(--rule-soft);
+  --color-label: var(--label);
+  --color-accent: var(--accent);
+  --color-interact: var(--interact);
+  --color-chrome: #111111;
+  --font-sans: var(--ff-body);
+  --font-mono: var(--ff-mono);
+  --font-serif: var(--ff-serif);
+  --font-display: var(--ff-display);
 }
 
-/* Archivo's width axis: headings are set slightly expanded, like drawing lettering. */
-@utility wide {
-  font-stretch: 115%;
-  letter-spacing: -0.01em;
+/* Display headings: the face, weight and tracking come from the page's style. */
+@utility display {
+  font-family: var(--ff-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-track);
+  line-height: 0.95;
 }
 
-/* Drafting grid: fine 12px squares with a heavier line every 60px. */
+/* Metadata labels: mono caps on blueprint pages, small sans labels on Swiss pages. */
+@utility meta {
+  font-family: var(--ff-mono);
+  font-size: var(--meta-size);
+  letter-spacing: var(--meta-track);
+  text-transform: var(--meta-case);
+  font-weight: 500;
+}
+
+/* Drafting paper: 24px grid of soft lines. */
 @utility drafting-grid {
-  background-color: var(--hero);
+  background-color: var(--bg);
   background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
-    linear-gradient(var(--grid-fine) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
-  background-size:
-    60px 60px,
-    60px 60px,
-    12px 12px,
-    12px 12px;
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
   background-position: -1px -1px;
 }
 
+/* Button base: square, hairline, mono label. Colors are set where it is used. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid var(--ink);
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: var(--meta-case);
+  transition:
+    background-color 120ms,
+    color 120ms;
+}
+
 body {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-family: var(--ff-body);
 }
 
 :focus-visible {
-  outline: 2px solid var(--eng);
+  outline: 2px solid var(--interact);
   outline-offset: 2px;
 }
 

@@ -18,6 +18,11 @@ export interface BaseProject {
 }
 
 export interface EngineeringProject extends BaseProject {
+  /** Drawing-style reference, e.g. ENG-01. */
+  code: string;
+  /** Short state shown in the title block, e.g. Patented, Prototype. */
+  status: string;
+  period: string;
   images: ProjectImage[];
   technicalSpecs?: { label: string; value: string }[];
   /** How the project developed, oldest stage first. */
@@ -31,6 +36,9 @@ export interface ProjectVideo {
 }
 
 export interface ManagementProject extends BaseProject {
+  role: string;
+  scope: string;
+  period: string;
   images?: ProjectImage[];
   video?: ProjectVideo;
   challenge: string;

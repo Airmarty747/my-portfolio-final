@@ -2,26 +2,25 @@ import { profile } from '@/data/profile';
 
 export default function Footer() {
   const links = [
-    { label: 'GitHub', href: profile.github },
-    { label: 'LinkedIn', href: profile.linkedin },
     { label: 'Email', href: profile.email ? `mailto:${profile.email}` : null },
+    { label: 'LinkedIn', href: profile.linkedin },
+    { label: 'GitHub', href: profile.github },
+    { label: 'Site source', href: profile.siteSource },
   ].filter((l): l is { label: string; href: string } => Boolean(l.href));
 
   return (
-    <footer className="border-t border-ink mt-24 bg-chrome">
-      <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-sm text-graphite">
-        <p>
-          © {new Date().getFullYear()} {profile.name}
+    <footer className="theme-blend bg-chrome text-white/70">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-10 py-8 grid gap-4 md:grid-cols-12 md:items-baseline">
+        <p className="md:col-span-4 font-display font-bold text-white text-lg tracking-tight">{profile.fullName}</p>
+        <p className="md:col-span-3 meta">
+          {profile.location} / © {new Date().getFullYear()}
         </p>
-        <nav aria-label="Contact" className="flex flex-wrap gap-x-6 gap-y-2">
+        <nav aria-label="Contact" className="md:col-span-5 flex flex-wrap gap-x-6 gap-y-2 md:justify-end">
           {links.map((l) => (
-            <a key={l.label} href={l.href} className="hover:text-ink underline-offset-4 hover:underline">
+            <a key={l.label} href={l.href} className="meta hover:text-interact">
               {l.label}
             </a>
           ))}
-          <a href={profile.siteSource} className="hover:text-ink underline-offset-4 hover:underline">
-            Site source
-          </a>
         </nav>
       </div>
     </footer>

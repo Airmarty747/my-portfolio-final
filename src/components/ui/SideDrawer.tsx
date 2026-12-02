@@ -7,22 +7,23 @@ interface SideDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  category?: string;
-  accent?: 'eng' | 'redline';
+  /** Short line above the title, e.g. "ENG-01 / Product design". */
+  label?: string;
   children: ReactNode;
 }
 
-export default function SideDrawer({ isOpen, onClose, title, category, accent = 'eng', children }: SideDrawerProps) {
+export default function SideDrawer({ isOpen, onClose, title, label, children }: SideDrawerProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // Lock body scroll and move focus into the panel while open.
   useEffect(() => {
     if (!isOpen) return;
     const previous = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeRef.current?.focus();
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow;
       previous?.focus();
     };
   }, [isOpen]);
@@ -39,19 +40,17 @@ export default function SideDrawer({ isOpen, onClose, title, category, accent = 
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
-      <div className="fixed inset-0 bg-ink/50" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 bg-ink/60" onClick={onClose} aria-hidden="true" />
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="drawer-title"
-        className="drawer-panel relative z-10 w-full md:w-3/5 lg:w-1/2 bg-paper h-full flex flex-col border-l-2 border-ink"
+        className="drawer-panel relative z-10 w-full md:w-3/5 lg:w-1/2 bg-bg h-full flex flex-col border-l border-ink"
       >
-        <div className="px-6 py-5 border-b border-ink flex items-start justify-between gap-4 bg-sheet">
+        <div className="px-6 py-5 bg-ink text-[#f5f4f0] flex items-start justify-between gap-4">
           <div>
-            {category && (
-              <p className={`text-sm ${accent === 'eng' ? 'text-eng' : 'text-redline'}`}>{category}</p>
-            )}
-            <h2 id="drawer-title" className="wide text-xl md:text-2xl font-bold mt-1">
+            {label && <p className="meta text-[#c9c6bc]">{label}</p>}
+            <h2 id="drawer-title" className="display text-2xl md:text-3xl mt-2">
               {title}
             </h2>
           </div>
@@ -59,10 +58,10 @@ export default function SideDrawer({ isOpen, onClose, title, category, accent = 
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="p-1.5 border border-ink text-ink hover:bg-paper"
+            className="w-9 h-9 shrink-0 flex items-center justify-center border border-[#5b636d] hover:bg-interact hover:border-interact hover:text-ink"
             aria-label="Close"
           >
-            <X size={20} />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
         <div className="flex-1 overflow-y-auto px-6 py-6 md:px-8">{children}</div>

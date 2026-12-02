@@ -3,6 +3,9 @@ import { ManagementProject } from '@/types';
 export const managementProjects: ManagementProject[] = [
   {
     id: 'e2i-pbl-portfolio',
+    role: 'Project Success Manager (previously PM, then Senior PM)',
+    scope: '35+ client projects a year, 17 project managers',
+    period: 'Feb 2024 – present',
     title: 'Project-based learning portfolio at UVU e2i',
     category: 'Portfolio & program management',
     shortDescription:
@@ -30,6 +33,9 @@ export const managementProjects: ManagementProject[] = [
   },
   {
     id: 'techboxes',
+    role: 'Project manager',
+    scope: '4 students, 7 weeks, $5,300 budget',
+    period: 'Spring 2025',
     title: 'Tech Boxes: mechatronics training kits',
     category: 'Project management, with Texas Instruments',
     shortDescription:
@@ -68,6 +74,9 @@ export const managementProjects: ManagementProject[] = [
   },
   {
     id: 'clicklease-operations',
+    role: 'Product intern',
+    scope: 'Operations, finance and risk teams',
+    period: 'Jun – Dec 2025',
     title: 'Reporting automation at Clicklease',
     category: 'Fintech operations',
     shortDescription:

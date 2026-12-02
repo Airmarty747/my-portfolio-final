@@ -10,16 +10,17 @@ const links = [
   { name: 'About', href: '/about' },
 ];
 
+// Black bar shared by every page; it sits above all three styles.
 export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-chrome/95 backdrop-blur border-b border-ink">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2 sm:py-0 sm:h-14 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <Link href="/" className="wide font-semibold text-ink whitespace-nowrap">
+    <header className="theme-blend sticky top-0 z-40 w-full bg-chrome text-white">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-10 py-2 sm:py-0 sm:h-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <Link href="/" className="font-display text-lg font-bold tracking-tight whitespace-nowrap hover:text-interact">
           {profile.name}
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-2 -mx-2.5 sm:mx-0">
+        <nav aria-label="Main" className="flex items-center gap-5 sm:gap-8">
           {links.map((link) => {
             const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -27,10 +28,8 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`text-sm px-2.5 py-1.5 border-b-2 transition-colors whitespace-nowrap ${
-                  isActive
-                    ? 'border-eng text-ink font-semibold'
-                    : 'border-transparent text-graphite hover:text-ink'
+                className={`meta py-1.5 border-b-2 transition-colors ${
+                  isActive ? 'border-white text-white' : 'border-transparent text-white/70 hover:text-interact'
                 }`}
               >
                 {link.name}
