@@ -16,11 +16,11 @@ export const engineeringProjects: EngineeringProject[] = [
       'For my honors thesis I ran the structural analysis: hand calculations for the load path, then SOLIDWORKS static simulation in 7075 aluminum for a 300 lb rider. Peak stress in each compression triangle was 248 MPa against a 507 MPa yield, a safety factor of about 2, and the frame peaked at 105 MPa. The deliverable was a full-scale 3D-printed prototype for owner approval, ahead of a metal prototype and outside validation.',
     ].join('\n\n'),
     images: [
-      { src: '/projects/verdikt-ski/assembly-views.jpg', caption: 'Assembly views of the ski (SolidWorks)' },
-      { src: '/projects/verdikt-ski/wheel-suspension.jpg', caption: 'Wheel, compression triangle and frame' },
-      { src: '/projects/verdikt-ski/assembly.jpg', caption: 'Earlier full assembly with the air shock between the frame walls' },
-      { src: '/projects/verdikt-ski/fea-compression-triangle.jpg', caption: 'von Mises stress in a compression triangle: 248 MPa peak, safety factor about 2' },
-      { src: '/projects/verdikt-ski/fea-frame.jpg', caption: 'von Mises stress in the frame: 105 MPa peak at the slot edges' },
+      { src: '/projects/verdikt-ski/assembly-views.webp', caption: 'Assembly views of the ski (SolidWorks)' },
+      { src: '/projects/verdikt-ski/wheel-suspension.webp', caption: 'Wheel, compression triangle and frame' },
+      { src: '/projects/verdikt-ski/assembly.webp', caption: 'Earlier full assembly with the air shock between the frame walls' },
+      { src: '/projects/verdikt-ski/fea-compression-triangle.webp', caption: 'von Mises stress in a compression triangle: 248 MPa peak, safety factor about 2' },
+      { src: '/projects/verdikt-ski/fea-frame.webp', caption: 'von Mises stress in the frame: 105 MPa peak at the slot edges' },
     ],
     tags: ['SolidWorks', 'FEA', 'Suspension design', 'Aluminum 7075', '3D printing', 'Product development'],
     technicalSpecs: [
@@ -67,7 +67,7 @@ export const engineeringProjects: EngineeringProject[] = [
     images: [
       { src: '/projects/cf-polymers/tensile-test.jpg', caption: 'Tensile testing on the Instron 3369' },
       { src: '/projects/cf-polymers/specimens.jpg', caption: 'Print-speed study specimens, labeled by speed' },
-      { src: '/projects/cf-polymers/stress-strain.jpg', caption: 'Stress–strain curves for each polymer with and without carbon fiber' },
+      { src: '/projects/cf-polymers/stress-strain.webp', caption: 'Stress–strain curves for each polymer with and without carbon fiber' },
       { src: '/projects/cf-polymers/sem-petg-cf.jpg', caption: 'SEM of a PETG-CF fracture surface: voids and fiber pull-out' },
       { src: '/projects/cf-polymers/sem-pa6-cf.jpg', caption: 'SEM of a nylon-6-CF fracture surface' },
     ],
@@ -103,10 +103,10 @@ export const engineeringProjects: EngineeringProject[] = [
     ].join('\n\n'),
     images: [
       { src: '/projects/verdikt-brake/prototype.jpg', caption: 'Brake prototype on the ski' },
-      { src: '/projects/verdikt-brake/dual-rotor-rim.jpg', caption: 'Dual-rotor rim concept (CAD)' },
+      { src: '/projects/verdikt-brake/dual-rotor-rim.webp', caption: 'Dual-rotor rim concept (CAD)' },
       { src: '/projects/verdikt-brake/ansys-thermal.jpg', caption: 'ANSYS transient thermal study of the rim' },
       { src: '/projects/verdikt-brake/thermal-test.jpg', caption: 'Thermal imaging during the micarta barrier test' },
-      { src: '/projects/verdikt-brake/concept-tree.jpg', caption: 'Concept classification tree' },
+      { src: '/projects/verdikt-brake/concept-tree.webp', caption: 'Concept classification tree' },
     ],
     tags: ['Brake design', 'ANSYS', 'Thermal analysis', 'Concept selection', 'Hydraulics', 'Team of six'],
     technicalSpecs: [
@@ -139,11 +139,11 @@ export const engineeringProjects: EngineeringProject[] = [
       'Early concepts explored a rounded housing with a radial grille and a squarer body with a slotted grille. Later versions split the design into a housing, a perforated grille lid, a mounting ring and a battery bracket, each exported for 3D printing so fit could be checked on the bench. Version 4 is a 114 mm round housing, 69 mm deep.',
     ].join('\n\n'),
     images: [
-      { src: '/projects/nicu-speaker/v4-parts.jpg', caption: 'Version 4 parts, rendered from the print files' },
-      { src: '/projects/nicu-speaker/section.jpg', caption: 'Section view: driver seated in the housing' },
-      { src: '/projects/nicu-speaker/exploded.jpg', caption: 'Exploded view of the driver and housing' },
-      { src: '/projects/nicu-speaker/housing-concept.jpg', caption: 'Early concept: rounded housing with a radial grille' },
-      { src: '/projects/nicu-speaker/housing-grille.jpg', caption: 'Early concept: square body with a slotted grille' },
+      { src: '/projects/nicu-speaker/v4-parts.webp', caption: 'Version 4 parts, rendered from the print files' },
+      { src: '/projects/nicu-speaker/section.webp', caption: 'Section view: driver seated in the housing' },
+      { src: '/projects/nicu-speaker/exploded.webp', caption: 'Exploded view of the driver and housing' },
+      { src: '/projects/nicu-speaker/housing-concept.webp', caption: 'Early concept: rounded housing with a radial grille' },
+      { src: '/projects/nicu-speaker/housing-grille.webp', caption: 'Early concept: square body with a slotted grille' },
     ],
     tags: ['SolidWorks', 'Fusion 360', 'Enclosure design', 'Audio electronics', '3D printing', 'Medical device'],
     technicalSpecs: [
