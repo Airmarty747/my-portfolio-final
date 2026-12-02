@@ -2,46 +2,50 @@ import { ManagementProject } from '@/types';
 
 export const managementProjects: ManagementProject[] = [
   {
-    id: 'industry-partnerships-platform',
-    title: 'Project-Based Learning Platform Modernization',
-    category: 'Program Management & Operations',
-    shortDescription: 'Directed the operational rollout and systems architecture for an enterprise-level student capstone and project portfolio engine.',
-    fullDescription: 'Championed cross-functional program execution between collegiate engineering teams and industrial enterprise clients. Established Earned Value Management (EVM) reporting baselines, transparent sprint rituals, and standardized client milestones that increased deliverables completion rates.',
-    coverImage: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80',
-    tags: ['EVM', 'Agile & Scrum', 'Cross-Functional Ops', 'Power BI', 'Stakeholder Mgmt'],
-    challenge: 'Cross-functional student teams and industrial sponsors suffered from disjointed tracking tools, inconsistent milestone delivery schedules, and subjective evaluation rubrics.',
-    methodology: 'Constructed an integrated Power Query and DAX metric dashboard tracking schedule variance (SV) and cost performance indices (CPI). Conducted weekly standups and structured stage-gate governance reviews.',
-    results: 'Streamlined portfolio tracking across 12+ concurrent engineering initiatives, raising on-time client deliverable rates to 94% and cutting status reporting overhead by 60%.',
+    id: 'e2i-pbl-portfolio',
+    title: 'Project-based learning portfolio at UVU e2i',
+    category: 'Portfolio & program management',
+    shortDescription:
+      'I run a portfolio of 35+ client projects a year and lead 17 project managers, pairing student teams with clients such as NuSkin, Huntsman Cancer Institute, Moxtek and Randon Aviation.',
+    fullDescription:
+      'Utah Valley University’s Education-2-Impact (e2i) project-based learning program staffs real client projects with student teams. I joined as a Project Manager in February 2024, became a Senior Project Manager in June 2025 and have been the Project Success Manager since February 2026.',
+    tags: ['Portfolio governance', 'Client discovery', 'Risk escalation', 'SOPs', 'Mentoring', 'Agile'],
+    challenge:
+      'Every semester brings dozens of new projects with real sponsors expecting real deliverables, staffed by student teams and led by project managers who are still learning the job themselves. Scope, schedule and quality have to hold up across very different kinds of work, from hardware and software to marketing and events.',
+    methodology:
+      'I guide each project through scoping, chartering, planning, delivery and formal client sign-off. As a Senior PM I led discovery and technical scoping for 30+ projects to set scope, schedule, budget and staffing, and built the delivery templates and tracking systems the program runs on. Now I set the standard procedures for stakeholder alignment, platform adoption and risk escalation, and I added case-study analysis and peer evaluation to PM training.',
+    results:
+      'During a leadership transition I stepped in as interim operational co-director, kept sponsors on board and kept the portfolio delivering without interruption. The program now runs a 17-person delivery team (12 Project Managers and 5 Senior Project Managers) on shared frameworks instead of one-off processes.',
     metrics: [
-      { label: 'On-Time Milestones', value: '94%' },
-      { label: 'Active Projects Managed', value: '12+' },
-      { label: 'Reporting Overhead Reduction', value: '60%' }
+      { label: 'Client projects per year', value: '35+' },
+      { label: 'Project managers led', value: '17' },
+      { label: 'Projects scoped as Senior PM', value: '30+' },
     ],
     deliverables: [
-      'Executive KPI & Earned Value Management Dashboard',
-      'Standardized SOW and Stage-Gate Rubrics',
-      'Client Escalation and Risk Mitigation Playbook'
-    ]
+      'Delivery templates and project tracking system',
+      'SOPs for stakeholder alignment and risk escalation',
+      'PM training with case studies and peer evaluation',
+    ],
   },
   {
-    id: 'fintech-operations-optimization',
-    title: 'Fintech Operations & Product Lifecycle Optimization',
-    category: 'Product & Operations',
-    shortDescription: 'Refactored customer approval pipelines and underwriting workflow states to slash processing cycle times.',
-    fullDescription: 'Identified conversion bottlenecks in high-volume underwriting queues. Partnered with engineering and credit risk managers to automate manual review gates and streamline backend customer onboarding.',
-    coverImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
-    tags: ['Product Management', 'Process Optimization', 'DAX / SQL', 'Fintech'],
-    challenge: 'High drop-off during manual verification states resulted in prolonged approval turnaround times and increased customer acquisition costs.',
-    methodology: 'Mapped 14 individual pipeline states, isolated operational latency contributors, and prototyped automated rules engines for Tier-1 credit tiers.',
-    results: 'Reduced average approval queue time from 18 hours to under 45 minutes for standard risk profiles.',
-    metrics: [
-      { label: 'Queue Time Drop', value: '-85%' },
-      { label: 'Throughput Lift', value: '+35%' }
-    ],
+    id: 'clicklease-operations',
+    title: 'Operations and product work at Clicklease',
+    category: 'Fintech operations',
+    shortDescription:
+      'Operations consultant and product intern at an equipment-leasing fintech: automated Jira workflows, supported data governance, and built reporting and training resources in Python and Sigma.',
+    fullDescription:
+      'June to December 2025, working across operations, finance, risk and engineering at Clicklease, LLC.',
+    tags: ['Jira automation', 'Python', 'Sigma', 'Data governance', 'Executive reporting'],
+    challenge:
+      'Work spanning operations, finance, risk and engineering needed consistent tracking, clear ownership and reporting that leadership could act on.',
+    methodology:
+      'I automated Jira workflows, supported data-governance efforts, and organized reporting and governance resources for stakeholder review. I tracked actions, dependencies and emerging risks across teams and built reporting and training material in Python and Sigma.',
+    results:
+      'I presented progress and data-driven recommendations to executive leadership and took part in the recurring cross-functional alignment meetings, with clearer visibility and follow-through on shared work.',
     deliverables: [
-      'Comprehensive Value-Stream Map',
-      'Automated Risk Triage Architecture',
-      'Internal Operations Standard Operating Procedures (SOP)'
-    ]
-  }
+      'Automated Jira workflows',
+      'Reporting and training resources in Python and Sigma',
+      'Governance and stakeholder review resources',
+    ],
+  },
 ];

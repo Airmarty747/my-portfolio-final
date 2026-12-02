@@ -1,8 +1,15 @@
+export interface ProjectImage {
+  /** Local path under /public (e.g. /projects/x.jpg) or a full URL. */
+  src: string;
+  caption: string;
+}
+
 export interface BaseProject {
   id: string;
   title: string;
   category: string;
   shortDescription: string;
+  /** Paragraphs separated by a blank line. */
   fullDescription: string;
   tags: string[];
   metrics?: { label: string; value: string }[];
@@ -11,13 +18,34 @@ export interface BaseProject {
 }
 
 export interface EngineeringProject extends BaseProject {
-  images: string[]; // Carousel images
+  images: ProjectImage[];
   technicalSpecs?: { label: string; value: string }[];
+  /** How the project developed, oldest stage first. */
+  timeline?: { date?: string; stage: string; detail: string }[];
 }
 
 export interface ManagementProject extends BaseProject {
-  coverImage: string; // Single featured image
+  coverImage?: string;
   challenge: string;
   methodology: string;
   results: string;
+}
+
+/** One role in the career history. */
+export interface ExperienceEntry {
+  role: string;
+  organization: string;
+  start: string;
+  end: string;
+  highlights: string[];
+}
+
+export type ClientWorkGroup = 'engineering' | 'software' | 'brand' | 'community';
+
+export interface ClientWorkItem {
+  name: string;
+  term: string;
+  role: string;
+  summary: string;
+  group: ClientWorkGroup;
 }

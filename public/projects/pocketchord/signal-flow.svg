@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t d">
+  <title id="t">PocketChord signal flow</title>
+  <desc id="d">Touch pads, joystick and OLED connect to an ESP32-S3, which runs the main loop and the audio tasks and sends 32 kHz I2S audio to a PCM5102 DAC driving a headphone jack and a speaker amp.</desc>
+  <defs>
+    <pattern id="fine" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#1d3a5e" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="url(#fine)"/>
+      <path d="M60 0H0V60" fill="none" stroke="#2c4a6e" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#d8e8ff"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" fill="#10294a"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+  <rect x="12" y="12" width="936" height="536" fill="none" stroke="#d8e8ff" stroke-width="1.5"/>
+
+  <g font-family="ui-monospace, 'B612 Mono', Menlo, Consolas, monospace" fill="#e6eef6" font-size="14">
+    <!-- Inputs and display -->
+    <g fill="#10294a" stroke="#d8e8ff" stroke-width="1.5">
+      <rect x="40" y="60" width="220" height="70"/>
+      <rect x="40" y="190" width="220" height="80"/>
+      <rect x="40" y="330" width="220" height="70"/>
+    </g>
+    <text x="56" y="90" font-weight="700">OLED display</text>
+    <text x="56" y="112" fill="#9db2c8" font-size="12">I2C 0x3C, U8g2 graphics</text>
+    <text x="56" y="220" font-weight="700">MPR121 touch</text>
+    <text x="56" y="242" fill="#9db2c8" font-size="12">12 capacitive pads</text>
+    <text x="56" y="259" fill="#9db2c8" font-size="12">I2C 0x5A</text>
+    <text x="56" y="360" font-weight="700">Joystick + buttons</text>
+    <text x="56" y="382" fill="#9db2c8" font-size="12">ADC and GPIO</text>
+
+    <!-- I2C bus -->
+    <g stroke="#d8e8ff" stroke-width="1.5" fill="none">
+      <path d="M260 95H300V230H260"/>
+      <path d="M300 160H358" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+      <path d="M260 365H358" marker-end="url(#arrow)"/>
+    </g>
+    <text x="306" y="150" fill="#8cc4ff" font-size="11">I2C</text>
+    <text x="306" y="182" fill="#8cc4ff" font-size="11">400 kHz</text>
+
+    <!-- ESP32-S3 -->
+    <rect x="360" y="60" width="300" height="440" fill="#133054" stroke="#d8e8ff" stroke-width="2"/>
+    <text x="378" y="92" font-weight="700" font-size="17">ESP32-S3</text>
+    <text x="378" y="114" fill="#9db2c8" font-size="12">dual-core LX7, 16 MB flash, PSRAM</text>
+
+    <rect x="385" y="140" width="250" height="118" fill="#10294a" stroke="#8cc4ff" stroke-width="1.5"/>
+    <text x="400" y="166" font-weight="700">Main loop</text>
+    <text x="400" y="190" fill="#9db2c8" font-size="12">pad scan and bus recovery</text>
+    <text x="400" y="210" fill="#9db2c8" font-size="12">joystick, menus, OLED</text>
+    <text x="400" y="230" fill="#9db2c8" font-size="12">looper record and playback</text>
+
+    <path d="M510 258V300" stroke="#d8e8ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="518" y="284" fill="#8cc4ff" font-size="11">note events</text>
+
+    <rect x="385" y="302" width="250" height="150" fill="#10294a" stroke="#8cc4ff" stroke-width="1.5"/>
+    <text x="400" y="328" font-weight="700">Audio tasks</text>
+    <text x="400" y="352" fill="#9db2c8" font-size="12">20 voices, 6 instruments</text>
+    <text x="400" y="372" fill="#9db2c8" font-size="12">ADSR, low-pass, strum, limiter</text>
+    <text x="400" y="392" fill="#9db2c8" font-size="12">render split across both cores</text>
+    <text x="400" y="412" fill="#9db2c8" font-size="12">sheds oldest chord when over</text>
+    <text x="400" y="430" fill="#9db2c8" font-size="12">85% of the block budget</text>
+
+    <!-- Output -->
+    <path d="M635 360H718" stroke="#d8e8ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="668" y="348" fill="#8cc4ff" font-size="11">I2S</text>
+    <text x="664" y="380" fill="#8cc4ff" font-size="11">32 kHz</text>
+    <text x="664" y="394" fill="#8cc4ff" font-size="11">16-bit</text>
+
+    <rect x="720" y="320" width="200" height="80" fill="#10294a" stroke="#d8e8ff" stroke-width="1.5"/>
+    <text x="736" y="352" font-weight="700">PCM5102 DAC</text>
+    <text x="736" y="374" fill="#9db2c8" font-size="12">stereo line out</text>
+
+    <g stroke="#d8e8ff" stroke-width="1.5" fill="none">
+      <path d="M765 400V448" marker-end="url(#arrow)"/>
+      <path d="M875 400V448" marker-end="url(#arrow)"/>
+    </g>
+    <rect x="720" y="450" width="95" height="60" fill="#10294a" stroke="#d8e8ff" stroke-width="1.5"/>
+    <rect x="825" y="450" width="95" height="60" fill="#10294a" stroke="#d8e8ff" stroke-width="1.5"/>
+    <text x="732" y="476" font-weight="700" font-size="13">Headphone</text>
+    <text x="732" y="494" font-size="13">jack</text>
+    <text x="837" y="476" font-weight="700" font-size="13">Speaker</text>
+    <text x="837" y="494" font-size="13">amp</text>
+
+    <path d="M720 480H662" stroke="#ff9a85" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow)"/>
+    <text x="670" y="530" fill="#ff9a85" font-size="11">jack detect turns the speaker off</text>
+
+    <!-- Title block -->
+    <rect x="720" y="60" width="200" height="110" fill="#10294a" stroke="#d8e8ff" stroke-width="1.5"/>
+    <path d="M720 100H920M720 135H920M820 135V170" stroke="#d8e8ff" stroke-width="1"/>
+    <text x="732" y="86" font-weight="700" font-size="15">PocketChord</text>
+    <text x="732" y="123" fill="#9db2c8" font-size="12">Signal flow</text>
+    <text x="732" y="157" fill="#9db2c8" font-size="11">N. Martinson</text>
+    <text x="832" y="157" fill="#9db2c8" font-size="11">Nov 2026</text>
+  </g>
+</svg>

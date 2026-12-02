@@ -2,49 +2,154 @@ import { EngineeringProject } from '@/types';
 
 export const engineeringProjects: EngineeringProject[] = [
   {
-    id: 'esp32-synth-controller',
-    title: 'Embedded Hardware Synth & Controller',
-    category: 'Embedded Systems & Hardware',
-    shortDescription: 'Custom ESP32-S3 microcontroller firmware featuring low-latency C++ scanning routines and hardware peripheral interfaces.',
-    fullDescription: 'Architected and implemented real-time embedded firmware utilizing the ESP32-S3 microcontroller. The firmware executes low-latency hardware key scanning, state machine routines for polyphonic voice assignments, and rotary encoder handling. Optimized power profiles and timing routines for stable jitter-free execution.',
+    id: 'verdikt-mountain-ski',
+    title: 'Verdikt Mountain Ski',
+    category: 'Product design & structural analysis',
+    shortDescription:
+      'A downhill ski for dry mountain trails: two wheels per ski and a suspension built from four compression triangles and two air shocks. I designed it from the first concept through assembly version 6.0 over five years, and the product is now covered by US Patent 12,551,774.',
+    fullDescription: [
+      'Verdikt began in fall 2020 as a startup idea from its owner, Tanner Rindlisbacher: a ski that recreates downhill skiing on groomed summer trails. Existing roller skis tended to fail where the frame meets the wheels, so the brief was a frame and suspension that could take jumps and land safely. I was the mechanical engineer and project manager from the first concept on, reviewing every iteration with the owner.',
+      'The design went through six assembly versions in SolidWorks. Mountain-bike fork suspension was the starting point; the work converged on a "compression triangle" that ties the wheel, the frame and an air shock together, split into two thin plates so the whole suspension fits inside a frame under 4 inches wide. Braking forced several revisions: the smallest hydraulic caliper available pushed the frame past 4.5 inches, so the design moved to a rim brake to hold the width.',
+      'For my honors thesis I ran the structural analysis: hand calculations for the load path, then SOLIDWORKS static simulation in 7075 aluminum for a 300 lb rider. Peak stress in each compression triangle was 248 MPa against a 507 MPa yield, a safety factor of about 2, and the frame peaked at 105 MPa. The deliverable was a full-scale 3D-printed prototype for owner approval, ahead of a metal prototype and outside validation.',
+    ].join('\n\n'),
     images: [
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80'
+      { src: '/projects/verdikt-ski/assembly-views.jpg', caption: 'Assembly views of the ski (SolidWorks)' },
+      { src: '/projects/verdikt-ski/wheel-suspension.jpg', caption: 'Wheel, compression triangle and frame' },
+      { src: '/projects/verdikt-ski/assembly.jpg', caption: 'Earlier full assembly with the air shock between the frame walls' },
+      { src: '/projects/verdikt-ski/fea-compression-triangle.jpg', caption: 'von Mises stress in a compression triangle: 248 MPa peak, safety factor about 2' },
+      { src: '/projects/verdikt-ski/fea-frame.jpg', caption: 'von Mises stress in the frame: 105 MPa peak at the slot edges' },
     ],
-    tags: ['ESP32-S3', 'C++', 'PlatformIO', 'Embedded Hardware', 'PCB'],
+    tags: ['SolidWorks', 'FEA', 'Suspension design', 'Aluminum 7075', '3D printing', 'Product development'],
     technicalSpecs: [
-      { label: 'Microcontroller', value: 'ESP32-S3 Dual-Core Xtensa LX7' },
-      { label: 'Toolchain', value: 'PlatformIO / ESP-IDF' },
-      { label: 'Scan Cycle Time', value: '< 2.5 ms debounce / polling' },
-      { label: 'Bus Protocols', value: 'I2C, SPI, UART' }
+      { label: 'Final assembly', value: 'v6.0, 30 in long; frame 14 × 4.3 × 3.75 in' },
+      { label: 'Suspension', value: '4 compression triangles + 2 air shocks per ski' },
+      { label: 'Material', value: 'Aluminum 7075, 507 MPa yield' },
+      { label: 'Design load', value: '300 lb rider' },
+      { label: 'Triangle peak stress', value: '248 MPa (SF ≈ 2)' },
+      { label: 'Frame peak stress', value: '105 MPa' },
+      { label: 'Patent', value: 'US 12,551,774 B2, granted Feb 2026' },
+    ],
+    timeline: [
+      { date: 'Fall 2020', stage: 'Brief and first concept', detail: 'Owner brief for a safe downhill summer ski; first creative prototype frame.' },
+      { date: 'Fall 2021', stage: 'Frame iterations', detail: 'Regular SolidWorks frame designs, moving toward the owner’s vision and adding manufacturing, cost and safety as constraints.' },
+      { stage: 'Suspension', detail: 'From mountain-bike fork ideas to a single compression-triangle part, then split into two plates to narrow the frame.' },
+      { stage: 'Brake integration', detail: 'Caliper adapters on the triangles, then a switch to a rim brake when the caliper width pushed the frame past 4.5 in.' },
+      { date: 'Nov 2024', stage: 'Honors thesis', detail: 'Assembly 6.0, structural FEA and a full-scale 3D-printed prototype.' },
+      { date: 'Feb 2026', stage: 'Patent granted', detail: 'US 12,551,774 B2, “Snowless suspension ski.”' },
+      { date: 'Spring 2026', stage: 'Brake capstone', detail: 'Six-person capstone designs and prototypes the brake system (see the ski brake project).' },
     ],
     deliverables: [
-      'Complete modular C++ firmware architecture',
-      'State-driven menu navigation and OLED graphic interface',
-      'Bench-tested schematic prototypes and signal integrity validation'
-    ]
+      'Six assembly iterations and their part variants in SolidWorks',
+      'Static FEA of the frame and compression triangles',
+      'Full-scale 3D-printed prototype for owner approval',
+      'Honors thesis, Utah Valley University (Nov 2024)',
+    ],
+    links: [{ label: 'US Patent 12,551,774', url: 'https://patents.google.com/patent/US12551774B2' }],
   },
   {
-    id: 'mechanical-cad-assembly',
-    title: 'High-Precision 3D Enclosure & Toolhead',
-    category: 'Mechanical Design & CAD',
-    shortDescription: 'Parametric mechanical design with thermal dissipation modeling, custom kinematics, and tight-tolerance FDM fabrication.',
-    fullDescription: 'Engineered a lightweight, high-rigidity structural enclosure and toolhead assembly designed for rapid iteration 3D printing. Conducted stress and thermal finite element analyses to minimize vibrational resonance at elevated feed rates while maintaining rigid dimensional tolerances.',
+    id: 'cf-polymer-research',
+    title: 'Carbon-fiber reinforcement in 3D-printed polymers',
+    category: 'Materials research, SPE ANTEC 2025',
+    shortDescription:
+      'Co-authored and co-presented a study at SPE ANTEC 2025 in Philadelphia testing whether chopped carbon fiber actually strengthens 3D-printed PLA, PETG, nylon-6 and polypropylene. It doesn’t always: nylon-6 nearly doubled in tensile strength, while PLA and PETG got weaker.',
+    fullDescription: [
+      'Carried out with UVU’s Advanced Materials and Manufacturing (AM²) research group. We printed ASTM D638 tensile specimens of four polymers, each with and without carbon-fiber reinforcement, on a Bambu Lab X1 Carbon. Before the main run we tested print speed on its own so layer fusion wouldn’t confound the results, then fixed the speed, used 45° infill, and kept filament and samples sealed with desiccant. Every specimen was pulled to failure on an Instron 3369 at 5 mm/min.',
+      'Carbon fiber nearly doubled the strength of nylon-6 (37.9 to 74.5 MPa) and polypropylene (9.0 to 16.9 MPa), but lowered PLA (43.5 to 40.7 MPa) and PETG (36.3 to 29.2 MPa).',
+      'Scanning electron microscopy of the fracture surfaces explained the split. PLA-CF showed large voids and poor bonding between layers; PETG-CF showed fiber pull-out and weak fiber-matrix adhesion. Nylon-6-CF had dense, well-bonded fiber but failed in a brittle way instead of the ductile failure of plain nylon, and the polypropylene gain is consistent with published work on crystallinity.',
+      'I co-presented the work at ANTEC 2025 with David Fernandez. Authors: D.P. Fernandez, N.L. Martinson, G.N. Porter, W.C. Eads, I.H. Jaafar, A. Amin, A.C. Seibi and D. James.',
+    ].join('\n\n'),
     images: [
-      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80'
+      { src: '/projects/cf-polymers/tensile-test.jpg', caption: 'Tensile testing on the Instron 3369' },
+      { src: '/projects/cf-polymers/specimens.jpg', caption: 'Print-speed study specimens, labeled by speed' },
+      { src: '/projects/cf-polymers/stress-strain.jpg', caption: 'Stress–strain curves for each polymer with and without carbon fiber' },
+      { src: '/projects/cf-polymers/sem-petg-cf.jpg', caption: 'SEM of a PETG-CF fracture surface: voids and fiber pull-out' },
+      { src: '/projects/cf-polymers/sem-pa6-cf.jpg', caption: 'SEM of a nylon-6-CF fracture surface' },
     ],
-    tags: ['SolidWorks', 'FEA', '3D Printing', 'Thermal Design', 'Prototyping'],
+    tags: ['Materials testing', 'ASTM D638', 'SEM', 'Additive manufacturing', 'Research'],
     technicalSpecs: [
-      { label: 'Material', value: 'PETG / PA-CF composite' },
-      { label: 'Tolerance Target', value: '±0.15 mm' },
-      { label: 'Mass Reduction', value: '28% over stock cast bracket' }
+      { label: 'Nylon-6 → nylon-6-CF', value: '37.9 → 74.5 MPa (+97%)' },
+      { label: 'PP → PP-CF', value: '9.0 → 16.9 MPa (+87%)' },
+      { label: 'PLA → PLA-CF', value: '43.5 → 40.7 MPa (−6%)' },
+      { label: 'PETG → PETG-CF', value: '36.3 → 29.2 MPa (−20%)' },
+      { label: 'Test method', value: 'ASTM D638-14, Instron 3369, 5 mm/min' },
+      { label: 'Printing', value: 'Bambu Lab X1 Carbon, FFF, 45° infill' },
     ],
     deliverables: [
-      'Production-ready STL / STEP assemblies',
-      'Thermal gradient simulation reports',
-      'Field testing documentation across 200+ operating hours'
-    ]
-  }
+      'Conference paper, SPE ANTEC 2025',
+      'Conference talk, Philadelphia, March 2025',
+      'Print-parameter study and SEM fractography set',
+    ],
+  },
+  {
+    id: 'verdikt-ski-brake',
+    title: 'Verdikt Ski Brake',
+    category: 'Senior capstone: mechanical & thermal design',
+    shortDescription:
+      'A six-person senior capstone to stop a 250 lb rider from 30 mph in under 20 ft on a 15° trail, inside a 3.25 in frame and a 0.5 kg budget. We picked a hydraulic rim brake through two rounds of weighted scoring, then checked heat with ANSYS and a thermal-imaging test.',
+    fullDescription: [
+      'Built on the Verdikt ski I had been designing since 2020, as ENGR 4820 Capstone II (Spring 2026) with a team of six. No standard covers a land ski, so we took requirements from the nearest one, the U.S. Consumer Product Safety Commission’s bicycle rules, and from a survey of potential riders: a full stop in 10–20 ft from 30 mph, under 200 °C after 10 minutes of continuous braking, under 20% efficiency loss in dirt and wet, a response under 0.75 s and a unit cost under $125.',
+      'A concept classification tree covered friction, energy-transfer, electromagnetic and aerodynamic braking. Two rounds of weighted scoring narrowed it to a recessed internal disc and a dual-rotor rim brake. The disc needed a 10 in wheel; when the owner kept the 8 in wheel it no longer fit, so the rim brake went forward.',
+      'Custom hydraulic pistons were costed against adapting an off-the-shelf Magura HS rim brake. Adapting the Magura was cheaper, so the work became a stronger mounting plate on the suspension arm, a pad attachment with alignment pins, ceramic pads and a fender for wet conditions. Hand calculations put the required clamp force at about 982 N per wheel.',
+      'An ANSYS transient thermal model of the rim showed it staying within limits with a minimum safety factor of 5.48. To protect the hub anyway, we bench-tested a micarta thermal barrier against a steel rotor with a 300 °C soldering iron and a thermal camera, and added the barrier to the design.',
+    ].join('\n\n'),
+    images: [
+      { src: '/projects/verdikt-brake/prototype.jpg', caption: 'Brake prototype on the ski' },
+      { src: '/projects/verdikt-brake/dual-rotor-rim.jpg', caption: 'Dual-rotor rim concept (CAD)' },
+      { src: '/projects/verdikt-brake/ansys-thermal.jpg', caption: 'ANSYS transient thermal study of the rim' },
+      { src: '/projects/verdikt-brake/thermal-test.jpg', caption: 'Thermal imaging during the micarta barrier test' },
+      { src: '/projects/verdikt-brake/concept-tree.jpg', caption: 'Concept classification tree' },
+    ],
+    tags: ['Brake design', 'ANSYS', 'Thermal analysis', 'Concept selection', 'Hydraulics', 'Team of six'],
+    technicalSpecs: [
+      { label: 'Stopping target', value: '10–20 ft from 30 mph, 250 lb rider, 15° slope' },
+      { label: 'Thermal limit', value: '< 200 °C after 10 min continuous braking' },
+      { label: 'Envelope', value: '3.25 in frame width, < 0.5 kg, 8 in wheel' },
+      { label: 'Clamp force', value: '≈ 982 N per wheel (491 N per piston)' },
+      { label: 'Rim thermal SF', value: '5.48 minimum (ANSYS)' },
+      { label: 'Cost target', value: '< $125 per unit' },
+    ],
+    deliverables: [
+      'Requirements table traced to rider survey and CPSC bicycle rules',
+      'Two-round weighted concept scoring',
+      'CAD, force analysis and ANSYS thermal model',
+      'Thermal barrier bench test and functional prototype',
+    ],
+  },
+  {
+    id: 'pocketchord-synth',
+    title: 'PocketChord handheld chord synthesizer',
+    category: 'Embedded systems & audio firmware',
+    shortDescription:
+      'A pocket-sized chord synthesizer on an ESP32-S3: 12 capacitive pads, a 20-voice software synth rendered across both CPU cores, a looper and an OLED interface. Taken from a Python prototype to firmware running on real hardware.',
+    fullDescription: [
+      'PocketChord turns each of 12 touch pads into a full chord in the selected key and scale, so someone without keyboard training can play chord progressions. I designed the interaction model, wrote the firmware, and brought it up on an ESP32-S3 board with a capacitive touch controller, an OLED, a joystick and an I2S audio DAC.',
+      'The audio engine is a polyphonic subtractive synth in C++: six instrument voicings (warm pad, electric piano, organ, pluck, glass and bass), ADSR envelopes, a per-voice low-pass filter, strum timing and an output limiter, streamed at 32 kHz over I2S to a PCM5102 DAC. Rendering is split across both Xtensa cores, and when audio blocks keep running past 85% of their time budget the engine fades out the oldest chord instead of crackling. Scales come from Western and Indian sets.',
+      'A looper records pad events with timestamps and plays them back with the instrument and key they were recorded in, on a separate range of voices so live playing never cuts a loop off.',
+      'Much of the work was reliability engineering on the bench: recovering the touch controller when a supply dip resets it, freeing a hung I2C bus without a power cycle, tracking down a USB-serial write that froze the main loop about 30 seconds after boot, and sensing the headphone jack so the speaker amp switches off when headphones go in. I evaluated Bluetooth audio output and dropped it in favour of the wired DAC.',
+    ].join('\n\n'),
+    images: [{ src: '/projects/pocketchord/signal-flow.svg', caption: 'Signal flow from touch pads to audio out' }],
+    tags: ['ESP32-S3', 'C++', 'FreeRTOS', 'PlatformIO', 'I2S audio', 'I2C', 'Python'],
+    technicalSpecs: [
+      { label: 'Microcontroller', value: 'ESP32-S3, dual-core LX7, 16 MB flash + PSRAM' },
+      { label: 'Audio path', value: '32 kHz / 16-bit I2S to PCM5102 DAC' },
+      { label: 'Polyphony', value: '20 voices (five 4-note chords)' },
+      { label: 'Input', value: 'MPR121 12-pad capacitive touch, joystick, buttons' },
+      { label: 'Display', value: 'I2C OLED, U8g2 graphics' },
+      { label: 'Sound', value: '6 instruments, Western and Indian scales, looper' },
+      { label: 'Toolchain', value: 'PlatformIO, Arduino-ESP32, FreeRTOS tasks' },
+    ],
+    timeline: [
+      { date: 'Oct 2025', stage: 'Python prototype', detail: 'Oscillators, envelopes, filter and chord logic modeled in Python to settle the sound and the music theory before touching hardware.' },
+      { date: 'Aug 2026', stage: 'Arduino C prototype', detail: 'Ported to a single Arduino sketch with an OLED page UI to prove the idea on a microcontroller.' },
+      { date: 'Sep 2026', stage: 'Modular firmware', detail: 'Restructured into PlatformIO classes for state, input, display, audio and looping, with a storage interface so the looper is independent of the memory hardware.' },
+      { date: 'Oct 2026', stage: 'Hardware bring-up', detail: 'Keypad, joystick and serial working on the board; looper record button; voice count capped to what the CPU can render.' },
+      { date: 'Nov 2026', stage: 'Audio and reliability', detail: 'Dual-core rendering, about a third faster per audio block, fixes for freezes, stuck notes and crackle, wired output with jack detection, and I2C bus recovery.' },
+    ],
+    deliverables: [
+      'Modular C++ firmware with a hardware-independent storage interface',
+      'Bench build that times every instrument at full polyphony on the device',
+      'Python and Arduino prototypes kept alongside the firmware for reference',
+    ],
+    links: [{ label: 'Source on GitHub', url: 'https://github.com/Airmarty747/modular-synth-ui' }],
+  },
 ];

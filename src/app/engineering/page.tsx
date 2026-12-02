@@ -1,121 +1,154 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { engineeringProjects } from '@/data/engineeringProjects';
 import { EngineeringProject } from '@/types';
 import ImageCarousel from '@/components/ui/ImageCarousel';
 import SideDrawer from '@/components/ui/SideDrawer';
-import { ArrowUpRight, Cpu, Layers } from 'lucide-react';
+import SpecTable from '@/components/ui/SpecTable';
+
+function Paragraphs({ text }: { text: string }) {
+  return (
+    <div className="space-y-4 text-[0.95rem] leading-relaxed max-w-prose">
+      {text.split('\n\n').map((p, i) => (
+        <p key={i}>{p}</p>
+      ))}
+    </div>
+  );
+}
 
 export default function EngineeringPage() {
-  const [selectedProject, setSelectedProject] = useState<EngineeringProject | null>(null);
+  const [selected, setSelected] = useState<EngineeringProject | null>(null);
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-12 space-y-10">
-      <div>
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">Engineering Projects</h1>
-        <p className="text-neutral-600 dark:text-neutral-400 mt-2">
-          Hardware prototyping, embedded software, and precision mechanical assemblies.
+    <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
+      <header className="max-w-2xl">
+        <h1 className="wide text-3xl md:text-5xl font-bold tracking-tight">Engineering</h1>
+        <p className="text-graphite mt-3 text-lg">
+          Mechanical design, structural and thermal analysis, materials research and embedded firmware. Each project
+          opens to the full write-up, figures and specifications.
         </p>
-      </div>
+      </header>
 
-      {/* Grid of Projects */}
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="mt-12 space-y-14">
         {engineeringProjects.map((project) => (
-          <div
+          <article
             key={project.id}
-            className="group flex flex-col justify-between border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-white dark:bg-neutral-900 hover:border-blue-500/50 transition-all duration-300 shadow-sm hover:shadow-lg"
+            className="grid gap-6 md:grid-cols-12 md:gap-8 border-t-2 border-ink pt-6"
+            aria-labelledby={`${project.id}-title`}
           >
-            <div>
-              {/* Carousel Component */}
+            <div className="md:col-span-5">
               <ImageCarousel images={project.images} altTitle={project.title} />
+            </div>
 
-              {/* Card Details */}
-              <div className="p-6 space-y-3">
-                <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
-                  {project.category}
-                </span>
-                <h2 className="text-xl font-bold group-hover:text-blue-500 transition-colors">
+            <div className="md:col-span-7 flex flex-col gap-4">
+              <div>
+                <p className="text-sm text-eng">{project.category}</p>
+                <h2 id={`${project.id}-title`} className="wide text-2xl md:text-3xl font-bold mt-1">
                   {project.title}
                 </h2>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3">
-                  {project.shortDescription}
-                </p>
-                
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 rounded-md font-mono"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+              </div>
+              <p className="text-[0.95rem] leading-relaxed max-w-prose">{project.shortDescription}</p>
+
+              {project.technicalSpecs && <SpecTable rows={project.technicalSpecs.slice(0, 4)} />}
+
+              <ul className="flex flex-wrap gap-1.5" aria-label="Skills and tools">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="text-xs px-2 py-0.5 border border-grid text-graphite">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="inline-flex items-center gap-2 bg-ink text-paper px-4 py-2 text-sm font-semibold hover:bg-eng"
+                >
+                  Read the full write-up
+                </button>
+                {project.links?.map((l) => (
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm text-eng underline underline-offset-4"
+                  >
+                    {l.label}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                ))}
               </div>
             </div>
-
-            {/* Click to open Half-Page Drawer */}
-            <div className="p-6 pt-0">
-              <button
-                onClick={() => setSelectedProject(project)}
-                className="w-full inline-flex items-center justify-center space-x-2 py-2.5 px-4 bg-neutral-100 dark:bg-neutral-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 rounded-lg text-sm font-semibold transition"
-              >
-                <span>View Full Technical Specs</span>
-                <ArrowUpRight size={16} />
-              </button>
-            </div>
-          </div>
+          </article>
         ))}
       </div>
 
-      {/* Half Page Overview Drawer */}
       <SideDrawer
-        isOpen={Boolean(selectedProject)}
-        onClose={() => setSelectedProject(null)}
-        title={selectedProject?.title || ''}
-        category={selectedProject?.category}
+        isOpen={Boolean(selected)}
+        onClose={() => setSelected(null)}
+        title={selected?.title ?? ''}
+        category={selected?.category}
       >
-        {selectedProject && (
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-neutral-400 mb-2">Overview</h3>
-              <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed">
-                {selectedProject.fullDescription}
-              </p>
-            </div>
+        {selected && (
+          <div className="space-y-10">
+            <ImageCarousel key={selected.id} images={selected.images} altTitle={selected.title} size="large" />
 
-            {/* Technical Specifications */}
-            {selectedProject.technicalSpecs && (
-              <div className="border border-neutral-200 dark:border-neutral-800 rounded-xl p-4 bg-neutral-50 dark:bg-neutral-950">
-                <div className="flex items-center space-x-2 text-sm font-semibold mb-3">
-                  <Cpu size={16} className="text-blue-500" />
-                  <span>Technical Specifications</span>
-                </div>
-                <div className="space-y-2">
-                  {selectedProject.technicalSpecs.map((spec) => (
-                    <div key={spec.label} className="flex justify-between text-xs border-b border-neutral-200 dark:border-neutral-800/60 pb-1.5">
-                      <span className="text-neutral-500 font-medium">{spec.label}</span>
-                      <span className="font-mono text-neutral-900 dark:text-neutral-200">{spec.value}</span>
-                    </div>
+            <Paragraphs text={selected.fullDescription} />
+
+            {selected.technicalSpecs && <SpecTable rows={selected.technicalSpecs} caption="Specifications" />}
+
+            {selected.timeline && (
+              <section>
+                <h3 className="text-sm font-semibold pb-3">How it developed</h3>
+                <ol className="border-l-2 border-ink ml-1">
+                  {selected.timeline.map((t, i) => (
+                    <li key={t.stage} className="relative pl-6 pb-5 last:pb-0">
+                      <span
+                        className="absolute -left-[7px] top-1.5 h-3 w-3 border-2 border-ink bg-paper"
+                        aria-hidden="true"
+                      />
+                      <p className="font-mono text-xs text-graphite">
+                        {String.fromCharCode(65 + i)}
+                        {t.date ? ` / ${t.date}` : ''}
+                      </p>
+                      <p className="font-semibold">{t.stage}</p>
+                      <p className="text-sm text-graphite leading-relaxed">{t.detail}</p>
+                    </li>
                   ))}
-                </div>
-              </div>
+                </ol>
+              </section>
             )}
 
-            {/* Key Deliverables */}
-            {selectedProject.deliverables && (
-              <div className="space-y-2">
-                <div className="flex items-center space-x-2 text-sm font-semibold">
-                  <Layers size={16} className="text-blue-500" />
-                  <span>Key Deliverables</span>
-                </div>
-                <ul className="list-disc list-inside text-xs text-neutral-600 dark:text-neutral-400 space-y-1.5">
-                  {selectedProject.deliverables.map((item, idx) => (
-                    <li key={idx}>{item}</li>
+            {selected.deliverables && (
+              <section>
+                <h3 className="text-sm font-semibold pb-2">Deliverables</h3>
+                <ul className="list-disc pl-5 space-y-1 text-sm">
+                  {selected.deliverables.map((d) => (
+                    <li key={d}>{d}</li>
                   ))}
                 </ul>
-              </div>
+              </section>
+            )}
+
+            {selected.links && (
+              <p className="flex flex-wrap gap-4">
+                {selected.links.map((l) => (
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm text-eng underline underline-offset-4"
+                  >
+                    {l.label}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                ))}
+              </p>
             )}
           </div>
         )}

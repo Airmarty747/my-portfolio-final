@@ -1,132 +1,161 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { managementProjects } from '@/data/managementProjects';
+import { clientWork, clientWorkGroups, oversight } from '@/data/clientWork';
 import { ManagementProject } from '@/types';
 import SideDrawer from '@/components/ui/SideDrawer';
-import { ArrowUpRight, TrendingUp, AlertCircle, CheckCircle2 } from 'lucide-react';
+import SpecTable from '@/components/ui/SpecTable';
 
 export default function ManagementPage() {
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<ManagementProject | null>(null);
+  const [selected, setSelected] = useState<ManagementProject | null>(null);
+  const totalProjects = clientWork.length + oversight.reduce((n, t) => n + t.projects.length, 0);
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-12 space-y-10">
-      <div>
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">Project & Program Management</h1>
-        <p className="text-neutral-600 dark:text-neutral-400 mt-2">
-          Case studies covering cross-functional operations, portfolio governance, and process optimization.
+    <div className="max-w-6xl mx-auto px-6 py-12 md:py-16">
+      <header className="max-w-2xl">
+        <h1 className="wide text-3xl md:text-5xl font-bold tracking-tight">Programs & delivery</h1>
+        <p className="text-graphite mt-3 text-lg">
+          How I run client work: portfolio governance, scoping, risk and the people who deliver it. Below the case
+          studies is an index of {totalProjects} projects I have managed or overseen since 2020.
         </p>
-      </div>
+      </header>
 
-      {/* Grid of Case Studies */}
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="mt-12 space-y-12">
         {managementProjects.map((project) => (
-          <div
+          <article
             key={project.id}
-            className="group flex flex-col justify-between border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden bg-white dark:bg-neutral-900 hover:border-emerald-500/50 transition-all duration-300 shadow-sm hover:shadow-lg"
+            className="grid gap-6 md:grid-cols-12 md:gap-8 border-t-2 border-ink pt-6"
+            aria-labelledby={`${project.id}-title`}
           >
-            <div>
-              {/* Single Image Featured Display */}
-              <div className="w-full h-64 overflow-hidden bg-neutral-900">
-                <img
-                  src={project.coverImage}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-
-              {/* Card Details */}
-              <div className="p-6 space-y-3">
-                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                  {project.category}
-                </span>
-                <h2 className="text-xl font-bold group-hover:text-emerald-500 transition-colors">
+            <div className="md:col-span-7 flex flex-col gap-4">
+              <div>
+                <p className="text-sm text-redline">{project.category}</p>
+                <h2 id={`${project.id}-title`} className="wide text-2xl md:text-3xl font-bold mt-1">
                   {project.title}
                 </h2>
-                <p className="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-3">
-                  {project.shortDescription}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 rounded-md"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+              </div>
+              <p className="text-[0.95rem] leading-relaxed max-w-prose">{project.shortDescription}</p>
+              <ul className="flex flex-wrap gap-1.5" aria-label="Skills and tools">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="text-xs px-2 py-0.5 border border-grid text-graphite">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="inline-flex items-center gap-2 bg-ink text-paper px-4 py-2 text-sm font-semibold hover:bg-redline"
+                >
+                  Read the case study
+                </button>
               </div>
             </div>
-
-            {/* Click to open Half-Page Drawer */}
-            <div className="p-6 pt-0">
-              <button
-                onClick={() => setSelectedCaseStudy(project)}
-                className="w-full inline-flex items-center justify-center space-x-2 py-2.5 px-4 bg-neutral-100 dark:bg-neutral-800 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 rounded-lg text-sm font-semibold transition"
-              >
-                <span>Read Full Case Study</span>
-                <ArrowUpRight size={16} />
-              </button>
+            <div className="md:col-span-5">
+              {project.metrics ? (
+                <dl className="grid grid-cols-3 border border-ink bg-sheet">
+                  {project.metrics.map((m) => (
+                    <div key={m.label} className="p-4 border-r border-grid last:border-r-0 flex flex-col-reverse justify-end">
+                      <dt className="text-xs text-graphite mt-1 leading-snug">{m.label}</dt>
+                      <dd className="wide text-3xl font-bold text-redline">{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                project.deliverables && (
+                  <SpecTable
+                    rows={project.deliverables.map((d, i) => ({ label: `Deliverable ${i + 1}`, value: d }))}
+                  />
+                )
+              )}
             </div>
-          </div>
+          </article>
         ))}
       </div>
 
-      {/* Half Page Case Study Drawer */}
+      <section className="mt-20" aria-labelledby="index-title">
+        <h2 id="index-title" className="wide text-2xl md:text-3xl font-bold">
+          Client project index
+        </h2>
+        <p className="text-graphite mt-2 max-w-2xl">
+          Projects I managed as a Project Manager (PM) or Senior Project Manager (SPM), or worked on as an engineer,
+          grouped by the kind of work.
+        </p>
+
+        <div className="mt-8 grid gap-10 md:grid-cols-2">
+          {clientWorkGroups.map((g) => {
+            const items = clientWork.filter((c) => c.group === g.id);
+            return (
+              <div key={g.id}>
+                <h3 className="font-semibold border-b-2 border-ink pb-2">
+                  {g.label} <span className="font-mono text-sm text-graphite">({items.length})</span>
+                </h3>
+                <ul>
+                  {items.map((c) => (
+                    <li key={c.name} className="border-b border-grid py-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span className="font-semibold">{c.name}</span>
+                        <span className="font-mono text-xs text-graphite">
+                          {c.term}, {c.role}
+                        </span>
+                      </div>
+                      <p className="text-sm text-graphite mt-0.5">{c.summary}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-12 border border-ink bg-sheet p-5">
+          <h3 className="font-semibold">Overseen as Project Success Manager</h3>
+          <dl className="mt-3 space-y-3 text-sm">
+            {oversight.map((t) => (
+              <div key={t.term} className="md:flex md:gap-6">
+                <dt className="font-mono text-xs text-graphite md:w-28 shrink-0 pt-0.5">{t.term}</dt>
+                <dd>{t.projects.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       <SideDrawer
-        isOpen={Boolean(selectedCaseStudy)}
-        onClose={() => setSelectedCaseStudy(null)}
-        title={selectedCaseStudy?.title || ''}
-        category={selectedCaseStudy?.category}
+        isOpen={Boolean(selected)}
+        onClose={() => setSelected(null)}
+        title={selected?.title ?? ''}
+        category={selected?.category}
+        accent="redline"
       >
-        {selectedCaseStudy && (
-          <div className="space-y-6">
-            {/* Impact Metrics */}
-            {selectedCaseStudy.metrics && (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {selectedCaseStudy.metrics.map((m) => (
-                  <div key={m.label} className="border border-neutral-200 dark:border-neutral-800 rounded-lg p-3 bg-neutral-50 dark:bg-neutral-950 text-center">
-                    <div className="text-lg md:text-xl font-bold text-emerald-600 dark:text-emerald-400">{m.value}</div>
-                    <div className="text-xs text-neutral-500 mt-1">{m.label}</div>
-                  </div>
-                ))}
-              </div>
+        {selected && (
+          <div className="space-y-8 max-w-prose">
+            <p className="leading-relaxed">{selected.fullDescription}</p>
+            {selected.metrics && <SpecTable rows={selected.metrics} caption="At a glance" />}
+            <section>
+              <h3 className="text-sm font-semibold text-redline pb-1">The problem</h3>
+              <p className="leading-relaxed">{selected.challenge}</p>
+            </section>
+            <section>
+              <h3 className="text-sm font-semibold text-redline pb-1">What I did</h3>
+              <p className="leading-relaxed">{selected.methodology}</p>
+            </section>
+            <section>
+              <h3 className="text-sm font-semibold text-redline pb-1">Outcome</h3>
+              <p className="leading-relaxed">{selected.results}</p>
+            </section>
+            {selected.deliverables && (
+              <section>
+                <h3 className="text-sm font-semibold pb-1">Deliverables</h3>
+                <ul className="list-disc pl-5 space-y-1 text-sm">
+                  {selected.deliverables.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              </section>
             )}
-
-            {/* Challenge */}
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2 text-sm font-semibold text-amber-600 dark:text-amber-400">
-                <AlertCircle size={16} />
-                <span>The Challenge</span>
-              </div>
-              <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                {selectedCaseStudy.challenge}
-              </p>
-            </div>
-
-            {/* Methodology */}
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
-                <TrendingUp size={16} />
-                <span>Execution & Governance</span>
-              </div>
-              <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                {selectedCaseStudy.methodology}
-              </p>
-            </div>
-
-            {/* Results */}
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-                <CheckCircle2 size={16} />
-                <span>Outcomes & Impact</span>
-              </div>
-              <p className="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                {selectedCaseStudy.results}
-              </p>
-            </div>
           </div>
         )}
       </SideDrawer>

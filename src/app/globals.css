@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
+/*
+ * Drafting palette.
+ * Light: drafting vellum with graphite ink.
+ * Dark: blueprint (navy sheet, pale linework).
+ * "eng" is the drawing-ink blue used for engineering work; "redline" is the
+ * change-markup red used for program and process work.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #eef2f1;
+  --sheet: #f8faf9;
+  --ink: #18222d;
+  --graphite: #56636e;
+  --grid: #c9d3d6;
+  --grid-fine: #dde4e6;
+  --eng: #1f5fae;
+  --redline: #b23a2e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #0f2742;
+    --sheet: #133054;
+    --ink: #e6eef6;
+    --graphite: #9db2c8;
+    --grid: #2c4a6e;
+    --grid-fine: #1d3a5e;
+    --eng: #8cc4ff;
+    --redline: #ff9a85;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-grid: var(--grid);
+  --color-grid-fine: var(--grid-fine);
+  --color-eng: var(--eng);
+  --color-redline: var(--redline);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-b612-mono);
+}
+
+/* Archivo's width axis: headings are set slightly expanded, like drawing lettering. */
+@utility wide {
+  font-stretch: 115%;
+  letter-spacing: -0.01em;
+}
+
+/* Drafting grid: fine 12px squares with a heavier line every 60px. */
+@utility drafting-grid {
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-fine) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-fine) 1px, transparent 1px);
+  background-size:
+    60px 60px,
+    60px 60px,
+    12px 12px,
+    12px 12px;
+  background-position: -1px -1px;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--eng);
+  outline-offset: 2px;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-panel {
+  animation: drawer-in 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel {
+    animation: none;
+  }
 }
