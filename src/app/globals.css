@@ -16,18 +16,22 @@
   --grid-fine: #dde4e6;
   --eng: #1f5fae;
   --redline: #b23a2e;
+  --hero: #f8faf9;
+  --chrome: #eef2f1;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #0f2742;
-    --sheet: #133054;
+    --sheet: #07090c;
     --ink: #e6eef6;
     --graphite: #9db2c8;
     --grid: #2c4a6e;
     --grid-fine: #1d3a5e;
     --eng: #8cc4ff;
     --redline: #ff9a85;
+    --hero: #133054;
+    --chrome: #030405;
   }
 }
 
@@ -40,6 +44,8 @@
   --color-grid-fine: var(--grid-fine);
   --color-eng: var(--eng);
   --color-redline: var(--redline);
+  --color-hero: var(--hero);
+  --color-chrome: var(--chrome);
   --font-sans: var(--font-archivo);
   --font-mono: var(--font-b612-mono);
 }
@@ -52,7 +58,7 @@
 
 /* Drafting grid: fine 12px squares with a heavier line every 60px. */
 @utility drafting-grid {
-  background-color: var(--sheet);
+  background-color: var(--hero);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px),
